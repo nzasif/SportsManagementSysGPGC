@@ -1,0 +1,128 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+using SportsManagementSysGPGC.Database;
+
+namespace SportsManagementSysGPGC
+{
+    public partial class ManageSquad : System.Web.UI.Page
+    {
+        protected void Page_Load(object sender, EventArgs e)
+        {
+            if (Page.IsPostBack)
+            {
+                return;
+            }
+
+            var db = new SportsDb();
+
+            var sqList = db.Squads.ToList();
+
+            squadList.DataSource = sqList;
+            squadList.DataTextField = "Name";
+            squadList.DataValueField = "SquadId";
+
+            squadList.DataBind();
+
+            try
+            {
+                var valueCollection = Request.QueryString;
+
+                if (valueCollection.Count > 0)
+                {
+                    int id = int.Parse(valueCollection["mId"]);
+
+                    SquadMember squadMember = db.SquadMembers.Where(sm => sm.SquadMemberId == id).FirstOrDefault();
+
+                    int squadId = -1;
+
+                    // 
+                    // by default show members of first squad in the list
+                    if (sqList.Count != 0)
+                    {
+                        squadId = sqList[0].SquadId;
+                    }
+
+                    if (squadMember != null)
+                    {
+                        // if we have come here to delete then show the same squad again...
+                        squadId = squadMember.SquadId;
+
+                        db.SquadMembers.Remove(squadMember);
+                        db.SaveChanges();
+                    }
+
+                    // repopulate repeater
+                    populateMembersRepeater(squadId);
+                }
+            }
+            catch (Exception)
+            {
+
+            }
+        }
+
+        // find squad members
+        protected void FindSquad(Object sender, EventArgs e)
+        {
+            // take the selected squad from dropdown
+            string sqId = squadList.SelectedValue;
+
+            squadEventName.Text = squadList.Text;
+
+            if (string.IsNullOrEmpty(sqId))
+            {
+                // not found
+                return;
+            }
+
+            int squadId = int.Parse(sqId);
+
+            populateMembersRepeater(squadId);
+
+        }
+
+        // add player to squad...
+        // or add SquadMember
+        protected void AddPlayer(Object sender, EventArgs e)
+        {
+            string pId = playerList.SelectedValue;
+            string sqId = squadList.SelectedValue;
+
+            if (string.IsNullOrEmpty(sqId) || string.IsNullOrEmpty(pId))
+            {
+                // not found
+                return;
+            }
+
+            int squadId = int.Parse(sqId);
+            int playerId = int.Parse(pId);
+
+            var db = new SportsDb();
+
+            db.SquadMembers.Add(new SquadMember
+            {
+                SquadId = squadId,
+                PlayerId = playerId
+            });
+
+            populateMembersRepeater(squadId);
+        }
+
+        private void populateMembersRepeater(int sqdId)
+        {
+            var db = new SportsDb();
+
+            var mlist = db.SquadMembers.Where(sm => sm.SquadId == sqdId).ToList();
+
+            SquadMembersRepeater.DataSource = mlist;
+            SquadMembersRepeater.DataBind();
+
+            // set squad update link
+            squadUpdateLink.NavigateUrl = "~/UpdateSquad.aspx?" + sqdId;
+        }
+    }
+}

@@ -1,0 +1,17 @@
+﻿/* Move down content because we have a fixed navbar that is 50px tall */
+.won-matches td {
+    background-color: #a0ff97;
+}
+
+.lost-matches td {
+    background-color: #ff6a00;
+    color: white;
+}
+
+.draw-matches td {
+    background-color: #fff3c5;
+}
+
+.hide {
+    display: none !important;
+}
