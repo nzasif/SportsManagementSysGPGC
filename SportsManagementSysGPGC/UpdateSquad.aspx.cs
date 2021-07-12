@@ -34,6 +34,7 @@ namespace SportsManagementSysGPGC
 
                     Squad sqd = db.Squads.Where(sq => sq.SquadId == id).FirstOrDefault();
                     squadName.Text = sqd.Name;
+
                     sqdIdLabel.Text = sqd.SquadId.ToString();
 
                     events.SelectedIndex = regedEvents.FindIndex(ev => ev.EventId == sqd.EventId);
@@ -81,7 +82,7 @@ namespace SportsManagementSysGPGC
             
             db.SaveChanges();
 
-
+            Response.Redirect("~/ManageSquad.aspx");
         }
     }
 }

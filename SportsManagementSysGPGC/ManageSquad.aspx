@@ -5,27 +5,36 @@
 
         <!-- Default box -->
         <div class="card">
+            <div class="form-group">
+                <asp:Label ID="success_msg" runat="server" class="alert alert-success" />
+                <asp:Label ID="error_msg" runat="server" class="alert alert-danger" />
+            </div>
             <div class="card-header">
                 <div class="row">
                     <h3 class="card-title col-4">
-                        <asp:Label ID="squadEventName" runat="server"></asp:Label>
+                        <asp:Label ID="squadNameLabel" runat="server"></asp:Label>
+                        <br />
+                        <small>(
+                            <asp:Label ID="squadEventName" runat="server"></asp:Label>
+                            )
+                        </small>
                     </h3>
-                    <div class="col-4 offset-4">
-                        Select Squad:
+                    <div class="card-tools col-6 offset-2">
+                        <label>Select Squad:</label>
                         <asp:DropDownList ID="squadList" runat="server" />
                         <asp:Button runat="server" Text="Find" OnClick="FindSquad" />
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                    <%--Navigation property will be set from code.--%>
+                        <asp:HyperLink runat="server" ID="squadUpdateLink" CssClass="btn btn-secondary">Update</asp:HyperLink>
+                        <button type="button" class="btn btn-tool" data-card-widget="collapse" title="Collapse">
+                            <i class="fas fa-minus"></i>
+                        </button>
                     </div>
                 </div>
-                <div class="card-tools">
-                    <%--Navigation property will be set from code.--%>
-                    <asp:HyperLink runat="server" ID="squadUpdateLink" CssClass="btn btn-secondary">Update</asp:HyperLink>
-                    <button type="button" class="btn btn-tool" data-card-widget="collapse" title="Collapse">
-                        <i class="fas fa-minus"></i>
-                    </button>
-                </div>
+
             </div>
-            <div class="card-body p-0">
-                <div>
+            <div class="card-body">
+                <div class="card-header">
                     <h4>Add Player to Squad</h4>
                     <div>
                         Select Player:
@@ -43,8 +52,7 @@
                                     <h3 class="widget-user-username">
                                         <%#: Item.Player.FullName %>
                                     </h3>
-                                    <h5 class="widget-user-desc">
-                                        S/O: <%#: Item.Player.FatherName %>
+                                    <h5 class="widget-user-desc">S/O: <%#: Item.Player.FatherName %>
                                     </h5>
                                 </div>
                                 <div class="widget-user-image">
@@ -74,7 +82,7 @@
                                         <!-- /.col -->
                                         <div class="col-sm-4">
                                             <div class="description-block">
-                                                <asp:HyperLink 
+                                                <asp:HyperLink
                                                     NavigateUrl='<%#: "~/ManageSquad.aspx?mId=" + Item.SquadMemberId %>' runat="server">
                                                     Remove
                                                 </asp:HyperLink>

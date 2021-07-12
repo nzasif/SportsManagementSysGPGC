@@ -33,57 +33,82 @@
                             <asp:TextBox ID="pclass" class="form-control" placeholder="Enter Title..." runat="server" />
                         </div>
                     </div>
-                    <div class="row">
-                        <div class="form-group col-4">
-                            <label>Contact:</label>
-                            <div class="input-group">
-                                <div class="input-group-prepend">
-                                    <span class="input-group-text"><i class="fas fa-phone"></i></span>
-                                </div>
-                                <asp:TextBox ID="contact" CssClass="form-control" runat="server"
-                                    data-inputmask='"mask": "9999-9999999"' data-mask="" />
-                            </div>
-                            <!-- /.input group -->
-                        </div>
-                        <div class="col-4">
-                            Select Team:
-                        <asp:DropDownList ID="teamList1" runat="server" />
-                        </div>
-                        <div class="col-4">
-                            <div class="form-group">
-                                <label for="">Positon</label>
-                                <asp:TextBox ID="pPosition" class="form-control" placeholder="Enter Position..." runat="server" />
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="row">
-                        <!-- Date dd/mm/yyyy -->
-                        <div class="form-group col-4">
-                            <label class="col-2">DOB:</label>
-                            <div class="input-group">
-                                <div class="input-group-prepend">
-                                    <span class="input-group-text"><i class="far fa-calendar-alt"></i></span>
-                                </div>
-                                <asp:TextBox ID="dobTextBox" class="form-control" data-inputmask-alias="datetime" data-inputmask-inputformat="dd/mm/yyyy" data-mask="" runat="server" />
-                            </div>
-                        </div>
-
-                        <div class="col-4">
-                            <asp:Button runat="server" OnClick="AddPlayer" />
-                        </div>
-                    </div>
-
                 </div>
+                <!-- sencond row -->
+                <div class="row">
+                    <div class="form-group col-4">
+                        <label>Contact:</label>
+                        <div class="input-group">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text"><i class="fas fa-phone"></i></span>
+                            </div>
+                            <asp:TextBox ID="contact" CssClass="form-control" runat="server"
+                                data-inputmask='"mask": "9999-9999999"' data-mask="" />
+                        </div>
+                        <!-- /.input group -->
+                    </div>
+                    <div class="col-4">
+                        <div class="form-group">
+                            <label>Select Team:</label>
+                            <div>
+                                <asp:DropDownList ID="teamList1" runat="server" CssClass="form-control" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="form-group">
+                            <label for="">Positon</label>
+                            <asp:TextBox ID="pPosition" class="form-control" placeholder="Enter Position..." runat="server" />
+                        </div>
+                    </div>
+                </div>
+                <!-- third row -->
+                <div class="row">
+                    <!-- Date dd/mm/yyyy -->
+                    <div class="form-group col-6">
+                        <label>DOB:</label>
+                        <div class="input-group">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text"><i class="far fa-calendar-alt"></i></span>
+                            </div>
+                            <asp:TextBox ID="dobTextBox" class="form-control" data-inputmask-alias="datetime" data-inputmask-inputformat="dd/mm/yyyy" data-mask="" runat="server" />
+                        </div>
+                    </div>
+
+                    <div class="form-group col-6">
+                        <label>Image:</label>
+                        <div class="input-group">
+                            <asp:FileUpload ID="playerImg" runat="server" />
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <asp:RegularExpressionValidator
+                            ID="FileUpLoadValidator" runat="server"
+                            ErrorMessage="Upload Jpeg, PNG, and Gifs only."
+                            ValidationExpression="^(([a-zA-Z]:)|(\\{2}\w+)\$?)(\\(\w[\w].*))(.png|.PNG|.jpg|.JPG|.gif|.GIF)$"
+                            ControlToValidate="playerImg">  
+                        </asp:RegularExpressionValidator>
+                    </div>
+
+                    <div class="col-6">
+                        <label></label>
+                        <div class="input-group">
+                            <asp:Button runat="server" Text="Add Player" OnClick="AddPlayer"
+                                CssClass="btn btn-primary" />
+                        </div>
+
+                    </div>
+                </div>
+
             </div>
         </div>
-
 
         <!-- Default box -->
         <div class="card">
             <div class="card-header">
                 <div class="row">
-                    <h3 class="card-title col-4">Players
+                    <h3 class="card-title col-4">
+                        Players
                     </h3>
                     <div class="col-4 offset-4">
                         Select Team:
@@ -112,7 +137,7 @@
                                     </h5>
                                 </div>
                                 <div class="widget-user-image">
-                                    <img class="img-circle elevation-2" src="Content/dist/img/user1-128x128.jpg" alt="User Avatar">
+                                    <img class="img-circle elevation-2" src='<%#: Item.ImgUrl %>' alt="User Avatar">
                                 </div>
                                 <div class="card-footer">
                                     <div class="row">

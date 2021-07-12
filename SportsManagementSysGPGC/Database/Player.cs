@@ -32,7 +32,8 @@ namespace SportsManagementSysGPGC.Database
         public DateTime DOB { get; set; }
         public string TeamName { get; set; }
         public bool IsRemoved { get; set; }
-    
+        public string ImgUrl { get; set; }
+
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<AssetAssignment> AssetAssignments { get; set; }
 

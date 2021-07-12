@@ -120,6 +120,7 @@
           <Property Name="DOB" Type="date" Nullable="false" />
           <Property Name="TeamName" Type="varchar" MaxLength="70" Nullable="false" />
           <Property Name="IsRemoved" Type="bit" Nullable="false" />
+          <Property Name="ImgUrl" Type="text" />
         </EntityType>
         <EntityType Name="SportAssets">
           <Key>
@@ -141,8 +142,8 @@
           </Key>
           <Property Name="SquadId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="Name" Type="varchar" MaxLength="40" Nullable="false" />
-          <Property Name="EventId" Type="int" Nullable="false" />
           <Property Name="CreatingDate" Type="date" Nullable="false" />
+          <Property Name="EventId" Type="int" Nullable="false" />
         </EntityType>
         <EntityType Name="SquadMembers">
           <Key>
@@ -488,6 +489,7 @@
           <NavigationProperty Name="SquadMembers" Relationship="Self.FK_SquadMembers_Players" FromRole="Players" ToRole="SquadMembers" />
           <Property Name="TeamName" Type="String" Nullable="false" MaxLength="70" FixedLength="false" Unicode="false" />
           <Property Name="IsRemoved" Type="Boolean" Nullable="false" />
+          <Property Name="ImgUrl" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
         </EntityType>
         <EntityType Name="SportAsset">
           <Key>
@@ -508,11 +510,11 @@
           <Key>
             <PropertyRef Name="SquadId" />
           </Key>
-          <Property Name="SquadId" Type="Int32" Nullable="false" />
-          <Property Name="Name" Type="String" MaxLength="40" FixedLength="false" Unicode="false" Nullable="false" />
-          <Property Name="EventId" Type="Int32" Nullable="false" />
-          <Property Name="CreatingDate" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="SquadId" Nullable="false" Type="Int32" />
+          <Property Name="Name" Nullable="false" MaxLength="40" FixedLength="false" Unicode="false" Type="String" />
+          <Property Name="CreatingDate" Nullable="false" Precision="0" Type="DateTime" />
           <NavigationProperty Name="SquadMembers" Relationship="Self.FK_SquadMembers_Squad" FromRole="Squad" ToRole="SquadMembers" />
+          <Property Name="EventId" Type="Int32" Nullable="false" />
         </EntityType>
         <EntityType Name="SquadMember">
           <Key>
@@ -613,10 +615,10 @@
           </ReferentialConstraint>
         </Association>
         <Association Name="FK_SquadMembers_Squad">
-          <End Role="Squad" Type="Self.Squad" Multiplicity="1">
+          <End Type="Self.Squad" Multiplicity="1" Role="Squad">
             <OnDelete Action="Cascade" />
           </End>
-          <End Role="SquadMembers" Type="Self.SquadMember" Multiplicity="*" />
+          <End Type="Self.SquadMember" Multiplicity="*" Role="SquadMembers" />
           <ReferentialConstraint>
             <Principal Role="Squad">
               <PropertyRef Name="SquadId" />
@@ -669,8 +671,8 @@
             <End Role="SquadMembers" EntitySet="SquadMembers" />
           </AssociationSet>
           <AssociationSet Name="FK_SquadMembers_Squad" Association="Self.FK_SquadMembers_Squad">
-            <End Role="Squad" EntitySet="Squads" />
-            <End Role="SquadMembers" EntitySet="SquadMembers" />
+            <End EntitySet="Squads" Role="Squad" />
+            <End EntitySet="SquadMembers" Role="SquadMembers" />
           </AssociationSet>
           <AssociationSet Name="AspNetUserRoles" Association="Self.AspNetUserRoles">
             <End Role="AspNetRoles" EntitySet="AspNetRoles" />
@@ -824,6 +826,7 @@
           <EntitySetMapping Name="Players">
             <EntityTypeMapping TypeName="SportsDbModels.Player">
               <MappingFragment StoreEntitySet="Players">
+                <ScalarProperty Name="ImgUrl" ColumnName="ImgUrl" />
                 <ScalarProperty Name="IsRemoved" ColumnName="IsRemoved" />
                 <ScalarProperty Name="TeamName" ColumnName="TeamName" />
                 <ScalarProperty Name="PlayerId" ColumnName="PlayerId" />
@@ -856,9 +859,9 @@
           <EntitySetMapping Name="Squads">
             <EntityTypeMapping TypeName="SportsDbModels.Squad">
               <MappingFragment StoreEntitySet="Squad">
+                <ScalarProperty Name="EventId" ColumnName="EventId" />
                 <ScalarProperty Name="SquadId" ColumnName="SquadId" />
                 <ScalarProperty Name="Name" ColumnName="Name" />
-                <ScalarProperty Name="EventId" ColumnName="EventId" />
                 <ScalarProperty Name="CreatingDate" ColumnName="CreatingDate" />
                 </MappingFragment>
             </EntityTypeMapping>

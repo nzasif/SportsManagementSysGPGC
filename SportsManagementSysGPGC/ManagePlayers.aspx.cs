@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Web;
 using System.Web.UI;
@@ -87,6 +88,19 @@ namespace SportsManagementSysGPGC
                 return;
             }
 
+            string fileName = null;
+
+            if (playerImg.HasFile)
+            {
+                //fileName = Path.GetFileName(playerImg.PostedFile.FileName);
+
+                fileName = "Content/imgs/" + Guid.NewGuid().ToString() + playerImg.FileName;
+
+                playerImg.SaveAs(Server.MapPath( "~/" + fileName ));
+
+                FileUpLoadValidator.Visible = false;
+            }
+
             var db = new SportsDb();
             DateTime d = Helper.parseDate(dob);
 
@@ -100,6 +114,7 @@ namespace SportsManagementSysGPGC
                 DOB = d,
                 JoiningDate = DateTime.Now.Date,
                 TeamName = teamName,
+                ImgUrl = fileName,
                 IsRemoved = false,
                 LeavingDate = DateTime.Now.Date
             });
