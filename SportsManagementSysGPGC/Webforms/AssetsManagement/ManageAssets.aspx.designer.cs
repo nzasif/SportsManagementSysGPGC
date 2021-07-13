@@ -13,6 +13,15 @@ namespace SportsManagementSysGPGC.Webforms.AssetsManagement {
     public partial class ManageAssets {
         
         /// <summary>
+        /// formTitle control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label formTitle;
+        
+        /// <summary>
         /// success_msg control.
         /// </summary>
         /// <remarks>
@@ -38,6 +47,15 @@ namespace SportsManagementSysGPGC.Webforms.AssetsManagement {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox assetName;
+        
+        /// <summary>
+        /// assetIdTextBox control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox assetIdTextBox;
         
         /// <summary>
         /// assetBrand control.
@@ -92,6 +110,15 @@ namespace SportsManagementSysGPGC.Webforms.AssetsManagement {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.DropDownList typesList1;
+        
+        /// <summary>
+        /// addBtn control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button addBtn;
         
         /// <summary>
         /// typesList2 control.
