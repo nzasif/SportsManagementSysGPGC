@@ -83,6 +83,15 @@
                             <asp:FileUpload ID="playerImg" runat="server" />
                         </div>
                     </div>
+                   
+                    <div class="col-6">
+                        <label></label>
+                        <div class="input-group">
+                            <asp:Button runat="server" Text="Add Player" OnClick="AddPlayer"
+                                CssClass="btn btn-primary" />
+                        </div>
+                    </div>
+
                     <div class="form-group">
                         <asp:RegularExpressionValidator
                             ID="FileUpLoadValidator" runat="server"
@@ -90,15 +99,6 @@
                             ValidationExpression="^(([a-zA-Z]:)|(\\{2}\w+)\$?)(\\(\w[\w].*))(.png|.PNG|.jpg|.JPG|.gif|.GIF)$"
                             ControlToValidate="playerImg">  
                         </asp:RegularExpressionValidator>
-                    </div>
-
-                    <div class="col-6">
-                        <label></label>
-                        <div class="input-group">
-                            <asp:Button runat="server" Text="Add Player" OnClick="AddPlayer"
-                                CssClass="btn btn-primary" />
-                        </div>
-
                     </div>
                 </div>
 

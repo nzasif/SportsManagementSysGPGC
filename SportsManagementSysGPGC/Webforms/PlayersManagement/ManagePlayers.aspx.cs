@@ -117,7 +117,7 @@ namespace SportsManagementSysGPGC.Webforms.PlayersManagement
 
             if (teamName != null)
             {
-                PlayersRepeater.DataSource = db.Players.Where(p => p.TeamName == teamName).ToList();
+                PlayersRepeater.DataSource = db.Players.Where(p => p.TeamName == teamName && p.IsRemoved == false).ToList();
             }
             else
             {

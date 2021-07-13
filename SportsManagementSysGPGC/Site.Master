@@ -151,28 +151,28 @@
                             <!-- Add icons to the links using the .nav-icon class
                with font-awesome or any other icon font library -->
                             <li class="nav-item">
-                                <asp:HyperLink NavigateUrl="~/AddEvent.aspx" runat="server" CssClass="nav-link">
+                                <asp:HyperLink NavigateUrl="~/Webforms/EventsManagement/AddEvent.aspx" runat="server" CssClass="nav-link">
                                 <i class="nav-icon fas fa-plus-circle"></i>
                                     Add Events
                                 </asp:HyperLink>
                             </li>
 
                             <li class="nav-item">
-                                <asp:HyperLink NavigateUrl="~/ManageEvents.aspx" runat="server" CssClass="nav-link">
+                                <asp:HyperLink NavigateUrl="~/Webforms/EventsManagement/ManageEvents.aspx" runat="server" CssClass="nav-link">
                                 <i class="nav-icon fas fa-wrench"></i>
                                     Manage Events
                                 </asp:HyperLink>
                             </li>
 
                             <li class="nav-item">
-                                <asp:HyperLink NavigateUrl="~/AddSquad.aspx" runat="server" CssClass="nav-link">
+                                <asp:HyperLink NavigateUrl="~/Webforms/SquadsManagement/AddSquad.aspx" runat="server" CssClass="nav-link">
                                 <i class="nav-icon fas fa-plus"></i>
                                     Create Squad
                                 </asp:HyperLink>
                             </li>
 
                             <li class="nav-item">
-                                <asp:HyperLink NavigateUrl="~/ScheduleMatches.aspx" runat="server" CssClass="nav-link">
+                                <asp:HyperLink NavigateUrl="~/Webforms/MatchesManagement/ScheduleMatches.aspx" runat="server" CssClass="nav-link">
                                 <i class="nav-icon fas fa-calendar"></i>
                                     Schedule Match
                                 </asp:HyperLink>

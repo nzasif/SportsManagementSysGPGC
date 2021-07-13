@@ -96,11 +96,10 @@
                         <div class="input-group">
                             <asp:Button runat="server" Text="Update" OnClick="EditPlayer"
                                 CssClass="btn btn-primary" />
-                        </div>
-                        <div class="input-group">
                             <asp:Button runat="server" Text="Remove" OnClick="RemovePlayer"
                                 CssClass="btn btn-danger" />
                         </div>
+
                         <div style="display:none;">
                             <asp:Label ID="playerIdLabel" runat="server" />
                         </div>
