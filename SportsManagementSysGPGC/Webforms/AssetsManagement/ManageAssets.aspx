@@ -1,0 +1,161 @@
+﻿<%@ Page Title="Add Sports Asset" MasterPageFile="~/Site.Master" Language="C#" AutoEventWireup="true" CodeBehind="ManageAssets.aspx.cs"
+    Inherits="SportsManagementSysGPGC.Webforms.AssetsManagement.ManageAssets" %>
+
+<asp:Content ContentPlaceHolderID="MainContent" runat="server">
+    <section class="content">
+
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title col-4">Add New Asset
+                </h3>
+            </div>
+
+            <div class="card-body">
+                <div class="form-group">
+                    <asp:Label ID="success_msg" runat="server" class="alert alert-success" />
+                    <asp:Label ID="error_msg" runat="server" class="alert alert-danger" />
+                </div>
+                <div class="row">
+                    <div class="col-4">
+                        <div class="form-group">
+                            <label for="">Name/Title: </label>
+                            <asp:TextBox ID="assetName" class="form-control" placeholder="Enter Name..." runat="server" />
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="form-group">
+                            <label for="">Asset brand: </label>
+                            <asp:TextBox ID="assetBrand" class="form-control" placeholder="Enter brand..." runat="server" />
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="form-group">
+                            <label for="">Code</label>
+                            <asp:TextBox ID="assetCode" CssClass="form-control" runat="server"
+                                data-inputmask='"mask": "99999"' data-mask="" />
+                        </div>
+                    </div>
+
+                </div>
+                <!-- sencond row -->
+                <div class="row">
+                    <div class="form-group col-4">
+                        <label>Unit Price: </label>
+                        <div class="input-group">
+                            <asp:TextBox ID="unitPri" CssClass="form-control" runat="server" TextMode="Number" />
+                        </div>
+                        <!-- /.input group -->
+                    </div>
+                    <!-- Date dd/mm/yyyy -->
+                    <div class="form-group col-4">
+                        <label>Purchase date: </label>
+                        <div class="input-group">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text"><i class="far fa-calendar-alt"></i></span>
+                            </div>
+                            <asp:TextBox ID="purchaseDate" class="form-control" data-inputmask-alias="datetime"
+                                data-inputmask-inputformat="dd/mm/yyyy" data-mask="" runat="server" />
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="form-group">
+                            <label for="">Status: </label>
+                            <asp:TextBox ID="status" class="form-control" placeholder="e.g good, best, old, new..." runat="server" />
+                        </div>
+                    </div>
+                </div>
+                <!-- third row -->
+                <div class="row">
+                    <div class="form-group col-4">
+                        <label>Category: </label>
+                        <div>
+                            <asp:DropDownList ID="typesList1" runat="server"  CssClass="form-control"/>
+                        </div>
+                    </div>
+                    <div class="col-4 form-group">
+                        <label> </label>
+                        <div class="input-group">
+                            <asp:Button runat="server" Text="Add Asset" OnClick="AddAsset"
+                                CssClass="btn btn-primary" />
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Default box -->
+        <div class="card">
+            <div class="card-header">
+                <div class="row">
+                    <h3 class="card-title col-4">Assets
+                    </h3>
+                </div>
+                <div class="card-tools">
+                    Select Category:
+                        <asp:DropDownList ID="typesList2" runat="server" />
+                    <asp:Button runat="server" Text="Filter" OnClick="FindAssets" />
+                    <button type="button" class="btn btn-tool" data-card-widget="collapse" title="Collapse">
+                        <i class="fas fa-minus"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="card-body p-0">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Asset disc.</th>
+                            <th>Category</th>
+                            <th>Purchase Date</th>
+                            <th>Status</th>
+                            <th>Availability</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <asp:Repeater ID="AssetsRepeater" runat="server"
+                            ItemType="SportsManagementSysGPGC.Database.SportAsset">
+                            <ItemTemplate>
+                                <tr>
+                                    <td>
+                                        <%#: Item.Name %>  
+                                        <small> [ Code: <%#: Item.Code %> ] </small>
+                                        <br />
+                                        <small>Brand: <%#: Item.Brand %></small> <br />
+                                        <small>Price: <%#: Item.UnitPrice %></small>
+                                    </td>
+                                    <td><%#: Item.Category %></td>
+                                    <td><%#: Item.PurchaseDate.ToShortDateString() %></td>
+                                    <td><%#: Item.Status %></td>
+                                    <td><%# (Item.IsAvailable == true) ? "Yes" : "No" %></td>
+
+                                    <td>
+                                        <asp:Button runat="server" Text="X" CssClass="btn btn-danger"
+                                            OnClick="DeleteAsset" CommandArgument='<%#: Item.AssetId %>'/>
+                                        <asp:HyperLink runat="server" Text="Edit" CssClass="btn btn-link"
+                                             NavigateUrl ='<%#: "~/Webforms/AssetsManagement/UpdateAsset.aspx?id=" + Item.AssetId %>'/>
+                                    </td>
+                                </tr>
+                            </ItemTemplate>
+                        </asp:Repeater>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+</asp:Content>
+<asp:Content ContentPlaceHolderID="scripts" runat="server">
+    <!-- Page specific script -->
+    <script>
+        $(function () {
+
+            //Datemask dd/mm/yyyy
+            $('#dob').inputmask('dd/mm/yyyy', { 'placeholder': 'dd/mm/yyyy' });
+
+            //Money Euro
+            $('[data-mask]').inputmask();
+
+        });
+    </script>
+</asp:Content>

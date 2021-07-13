@@ -54,7 +54,7 @@
 
                                     <td>
                                         <asp:HyperLink runat="server" CssClass="btn btn-info btn-sm"
-                                            NavigateUrl='<%#: "~/UpdateMatch.aspx?id=" + Item.MatchId %>'>
+                                            NavigateUrl='<%#: "~/Webforms/MatchesManagement/UpdateMatch.aspx?id=" + Item.MatchId %>'>
                                             <i class="fas fa-pencil-alt"></i>
                                             Edit
                                         </asp:HyperLink>
@@ -126,12 +126,12 @@
 
                                     <td>
                                         <asp:HyperLink runat="server" CssClass="btn btn-info btn-sm"
-                                            NavigateUrl='<%#: "~/UpdateMatch.aspx?id=" + Item.MatchId %>'>
+                                            NavigateUrl='<%#: "~/Webforms/MatchesManagement/UpdateMatch.aspx?id=" + Item.MatchId %>'>
                                             <i class="fas fa-pencil-alt"></i>
                                             Edit
                                         </asp:HyperLink>
                                         <asp:HyperLink runat="server" CssClass="btn btn-danger btn-sm"
-                                            NavigateUrl='<%#: "~/ManageMatches.aspx?id=" + Item.MatchId %>'>
+                                            NavigateUrl='<%#: "~/Webforms/MatchesManagement/ManageMatches.aspx?id=" + Item.MatchId %>'>
                                             <i class="fas fa-trash"></i>
                                         </asp:HyperLink>
                                     </td>

@@ -46,17 +46,17 @@
 
                                     <td>
                                         <asp:HyperLink runat="server" CssClass="btn btn-primary btn-sm"
-                                            NavigateUrl='<%#: "~/ManageMatches.aspx?evId=" + Item.EventId %>'>
+                                            NavigateUrl='<%#: "~/Webforms/MatchesManagement/ManageMatches.aspx?evId=" + Item.EventId %>'>
                                             <i class="fas fa-folder"></i>
                                             View Matches
                                         </asp:HyperLink>
                                         <asp:HyperLink runat="server" CssClass="btn btn-info btn-sm"
-                                            NavigateUrl='<%#: "~/UpdateEvent.aspx?id=" + Item.EventId %>'>
+                                            NavigateUrl='<%#: "~/Webforms/EventsManagement/UpdateEvent.aspx?id=" + Item.EventId %>'>
                                             <i class="fas fa-pencil-alt"></i>
                                             Edit Event
                                         </asp:HyperLink>
                                         <asp:HyperLink runat="server" CssClass="btn btn-danger btn-sm" 
-                                            NavigateUrl='<%#: "~/ManageEvents.aspx?id=" + Item.EventId %>'>
+                                            NavigateUrl='<%#: "~/Webforms/EventsManagement/ManageEvents.aspx?id=" + Item.EventId %>'>
                                             <i class="fas fa-trash"></i>
                                         </asp:HyperLink>
                                     </td>

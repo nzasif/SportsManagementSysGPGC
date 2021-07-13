@@ -15,3 +15,7 @@
 .hide {
     display: none !important;
 }
+
+.player-card {
+    margin-bottom: 10px !important;
+}

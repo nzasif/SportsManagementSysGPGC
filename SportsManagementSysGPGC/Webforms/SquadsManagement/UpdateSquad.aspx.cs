@@ -82,7 +82,7 @@ namespace SportsManagementSysGPGC
             
             db.SaveChanges();
 
-            Response.Redirect("~/ManageSquad.aspx");
+            Response.Redirect("~/Webforms/SquadsManagement/ManageSquad.aspx");
         }
     }
 }

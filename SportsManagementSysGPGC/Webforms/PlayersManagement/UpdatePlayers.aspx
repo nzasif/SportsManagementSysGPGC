@@ -1,4 +1,4 @@
-﻿<%@ Page MasterPageFile="~/Site.Master" Language="C#" AutoEventWireup="true" 
+﻿<%@ Page MasterPageFile="~/Site.Master" Language="C#" AutoEventWireup="true"
     CodeBehind="UpdatePlayers.aspx.cs" Inherits="SportsManagementSysGPGC.Webforms.PlayersManagement.UpdatePlayers" %>
 
 <asp:Content ContentPlaceHolderID="MainContent" runat="server">
@@ -6,8 +6,7 @@
 
         <div class="card">
             <div class="card-header">
-                <h3 class="card-title col-4">
-                    Update New Player
+                <h3 class="card-title col-4">Update New Player
                 </h3>
             </div>
 
@@ -93,20 +92,27 @@
                     </div>
 
                     <div class="col-4">
-                        <div class="input-group">
-                            <asp:Button runat="server" Text="Update" OnClick="EditPlayer"
-                                CssClass="btn btn-primary" />
-                            <asp:Button runat="server" Text="Remove" OnClick="RemovePlayer"
-                                CssClass="btn btn-danger" />
+                        <div class="row">
+                            <div class="col-4">
+                                <asp:Button runat="server" Text="Update" OnClick="EditPlayer"
+                                    CssClass="btn btn-primary" />
+                            </div>
+
+                            <div class="col-4">
+                                <asp:Button runat="server" Text="Remove" OnClick="RemovePlayer"
+                                    CssClass="btn btn-danger" />
+                            </div>
+
                         </div>
 
-                        <div style="display:none;">
-                            <asp:Label ID="playerIdLabel" runat="server" />
-                        </div>
+                    </div>
+                    <div style="display: none;">
+                        <asp:Label ID="playerIdLabel" runat="server" />
                     </div>
                 </div>
-
             </div>
+
+        </div>
         </div>
     </section>
 </asp:Content>

@@ -171,6 +171,7 @@
     <Content Include="Account\ResetPasswordConfirmation.aspx" />
     <Content Include="Account\TwoFactorAuthenticationSignIn.aspx" />
     <Content Include="Account\VerifyPhoneNumber.aspx" />
+    <Content Include="Webforms\AssetsManagement\ManageAssets.aspx" />
     <Content Include="Webforms\PlayersManagement\ManagePlayers.aspx" />
     <Content Include="Webforms\SquadsManagement\ManageSquad.aspx" />
     <Content Include="Webforms\SquadsManagement\UpdateSquad.aspx" />
@@ -2303,6 +2304,13 @@
     </Compile>
     <Compile Include="Account\VerifyPhoneNumber.aspx.designer.cs">
       <DependentUpon>VerifyPhoneNumber.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Webforms\AssetsManagement\ManageAssets.aspx.cs">
+      <DependentUpon>ManageAssets.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Webforms\AssetsManagement\ManageAssets.aspx.designer.cs">
+      <DependentUpon>ManageAssets.aspx</DependentUpon>
     </Compile>
     <Compile Include="Webforms\PlayersManagement\ManagePlayers.aspx.cs">
       <DependentUpon>ManagePlayers.aspx</DependentUpon>

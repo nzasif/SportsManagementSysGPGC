@@ -1,4 +1,4 @@
-﻿<%@ Page MasterPageFile="~/Site.Master" Language="C#" AutoEventWireup="true" CodeBehind="ManagePlayers.aspx.cs" 
+﻿<%@ Page MasterPageFile="~/Site.Master" Language="C#" AutoEventWireup="true" CodeBehind="ManagePlayers.aspx.cs"
     Inherits="SportsManagementSysGPGC.Webforms.PlayersManagement.ManagePlayers" %>
 
 <asp:Content ContentPlaceHolderID="MainContent" runat="server">
@@ -72,7 +72,7 @@
                             <div class="input-group-prepend">
                                 <span class="input-group-text"><i class="far fa-calendar-alt"></i></span>
                             </div>
-                            <asp:TextBox ID="dobTextBox" class="form-control" data-inputmask-alias="datetime" 
+                            <asp:TextBox ID="dobTextBox" class="form-control" data-inputmask-alias="datetime"
                                 data-inputmask-inputformat="dd/mm/yyyy" data-mask="" runat="server" />
                         </div>
                     </div>
@@ -83,7 +83,7 @@
                             <asp:FileUpload ID="playerImg" runat="server" />
                         </div>
                     </div>
-                   
+
                     <div class="col-6">
                         <label></label>
                         <div class="input-group">
@@ -112,13 +112,11 @@
                     <h3 class="card-title col-4">
                         Players
                     </h3>
-                    <div class="col-4 offset-4">
-                        Select Team:
-                        <asp:DropDownList ID="teamList2" runat="server" />
-                        <asp:Button runat="server" Text="Find" OnClick="FindTeam" />
-                    </div>
                 </div>
                 <div class="card-tools">
+                    Select Team:
+                        <asp:DropDownList ID="teamList2" runat="server" />
+                        <asp:Button runat="server" Text="Find" OnClick="FindTeam" /> 
                     <button type="button" class="btn btn-tool" data-card-widget="collapse" title="Collapse">
                         <i class="fas fa-minus"></i>
                     </button>
@@ -128,54 +126,51 @@
                 <div class="row">
                     <asp:Repeater ID="PlayersRepeater" runat="server" ItemType="SportsManagementSysGPGC.Database.Player">
                         <ItemTemplate>
-                            <!-- Widget: user widget style 1 -->
-                            <div class="card card-widget widget-user col-3">
+                            <div class="card-widget widget-user-2 col-4 player-card">
                                 <!-- Add the bg color to the header using any of the bg-* classes -->
-                                <div class="widget-user-header bg-info">
-                                    <h3 class="widget-user-username">
-                                        <%#: Item.FullName %>
-                                    </h3>
-                                    <h5 class="widget-user-desc">S/O: <%#: Item.FatherName %>
-                                    </h5>
+                                <div class="widget-user-header bg-warning">
+                                    <div class="widget-user-image">
+                                        <asp:Image runat="server" ImageUrl='<%#: Item.ImgUrl %>' 
+                                            class="img-circle elevation-2" alt="User Avatar" />                                    
+                                    </div>
+                                    <!-- /.widget-user-image -->
+                                    <h3 class="widget-user-username"><%#: Item.FullName %></h3>
+                                    <h5 class="widget-user-desc">S/O: <%#: Item.FatherName %></h5>
                                 </div>
-                                <div class="widget-user-image">
-                                    <img class="img-circle elevation-2" src='<%#: Item.ImgUrl %>' alt="User Avatar">
-                                </div>
-                                <div class="card-footer">
-                                    <div class="row">
-                                        <div class="col-sm-4 border-right">
-                                            <div class="description-block">
-                                                <h5 class="description-header">Class</h5>
-                                                <span class="description-text">
-                                                    <%#: Item.Class %>
-                                                </span>
-                                            </div>
-                                            <!-- /.description-block -->
-                                        </div>
-                                        <!-- /.col -->
-                                        <div class="col-sm-4 border-right">
-                                            <div class="description-block">
-                                                <h5 class="description-header">Contact</h5>
-                                                <span class="description-text">
-                                                    <%#: Item.Contact %>
-                                                </span>
-                                            </div>
-                                            <!-- /.description-block -->
-                                        </div>
-                                        <!-- /.col -->
-                                        <div class="col-sm-4">
-                                            <div class="description-block">
-                                                <asp:HyperLink
+                                <div class="card-footer p-0">
+                                    <ul class="nav flex-column">
+                                        <li class="nav-item">
+                                            <a href="#" class="nav-link">
+                                                Class 
+                                                <span class="float-right badge bg-primary"><%#: Item.Class %></span>
+                                            </a>
+                                        </li>
+                                        <li class="nav-item">
+                                            <a href="#" class="nav-link">
+                                                Contact 
+                                                <span class="float-right badge bg-info"><%#: Item.Contact %></span>
+                                            </a>
+                                        </li>
+                                        <li class="nav-item">
+                                            <a href="#" class="nav-link">
+                                                Team  
+                                                <span class="float-right badge bg-danger"><%#: Item.TeamName %></span>
+                                            </a>
+                                        </li>
+                                        <li class="nav-item">
+                                            <a href="#" class="nav-link">
+                                                Position  
+                                                <span class="float-right badge bg-success"><%#: Item.Position %></span>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <asp:HyperLink
                                                     NavigateUrl='<%#: "~/Webforms/PlayersManagement/UpdatePlayers.aspx?id=" + Item.PlayerId %>'
-                                                    runat="server">
+                                                    runat="server" CssClass="btn btn-success">
                                                     Update
                                                 </asp:HyperLink>
-                                            </div>
-                                            <!-- /.description-block -->
-                                        </div>
-                                        <!-- /.col -->
-                                    </div>
-                                    <!-- /.row -->
+                                        </li>
+                                    </ul>
                                 </div>
                             </div>
                             <!-- /.widget-user -->

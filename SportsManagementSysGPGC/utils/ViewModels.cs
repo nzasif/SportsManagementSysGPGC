@@ -26,4 +26,10 @@ namespace SportsManagementSysGPGC.utils
             "Draw"
         };
     }
+
+    public class PlayersDropDownList
+    {
+        public int PlayerId { get; set; }
+        public string TextViewField { get; set; }
+    }
 }

@@ -36,62 +36,60 @@
             <div class="card-body">
                 <div class="card-header">
                     <h4>Add Player to Squad</h4>
-                    <div>
-                        Select Player:
-                        <asp:DropDownList ID="playerList" runat="server" />
-                        <asp:Button runat="server" Text="Add" OnClick="AddPlayer" />
+                    <div class="form-inline">
+                        <label>Select Player: &nbsp;</label>
+                        <asp:DropDownList ID="playerList" runat="server" CssClass="form-control"/> &nbsp;
+                        <asp:Button runat="server" Text="Add" OnClick="AddPlayer" CssClass="btn btn-dark"/>
                     </div>
                 </div>
                 <div class="row">
-                    <asp:Repeater ID="SquadMembersRepeater" runat="server" ItemType="SportsManagementSysGPGC.Database.SquadMember">
+                    <asp:Repeater ID="SquadMembersRepeater" runat="server" 
+                        ItemType="SportsManagementSysGPGC.Database.SquadMember">
                         <ItemTemplate>
-                            <!-- Widget: user widget style 1 -->
-                            <div class="card card-widget widget-user col-3">
+                           <div class="card-widget widget-user-2 col-4 player-card">
                                 <!-- Add the bg color to the header using any of the bg-* classes -->
-                                <div class="widget-user-header bg-info">
-                                    <h3 class="widget-user-username">
-                                        <%#: Item.Player.FullName %>
-                                    </h3>
-                                    <h5 class="widget-user-desc">S/O: <%#: Item.Player.FatherName %>
-                                    </h5>
+                                <div class="widget-user-header bg-warning">
+                                    <div class="widget-user-image">
+                                        <asp:Image runat="server" ImageUrl='<%#: Item.Player.ImgUrl %>' 
+                                            class="img-circle elevation-2" alt="User Avatar" />                                    
+                                    </div>
+                                    <!-- /.widget-user-image -->
+                                    <h3 class="widget-user-username"><%#: Item.Player.FullName %></h3>
+                                    <h5 class="widget-user-desc">S/O: <%#: Item.Player.FatherName %></h5>
                                 </div>
-                                <div class="widget-user-image">
-                                    <img class="img-circle elevation-2" src="Content/dist/img/user1-128x128.jpg" alt="User Avatar">
-                                </div>
-                                <div class="card-footer">
-                                    <div class="row">
-                                        <div class="col-sm-4 border-right">
-                                            <div class="description-block">
-                                                <h5 class="description-header">Class</h5>
-                                                <span class="description-text">
-                                                    <%#: Item.Player.Class %>
-                                                </span>
-                                            </div>
-                                            <!-- /.description-block -->
-                                        </div>
-                                        <!-- /.col -->
-                                        <div class="col-sm-4 border-right">
-                                            <div class="description-block">
-                                                <h5 class="description-header">Contact</h5>
-                                                <span class="description-text">
-                                                    <%#: Item.Player.Contact %>
-                                                </span>
-                                            </div>
-                                            <!-- /.description-block -->
-                                        </div>
-                                        <!-- /.col -->
-                                        <div class="col-sm-4">
-                                            <div class="description-block">
-                                                <asp:HyperLink
-                                                    NavigateUrl='<%#: "~/ManageSquad.aspx?mId=" + Item.SquadMemberId %>' runat="server">
+                                <div class="card-footer p-0">
+                                    <ul class="nav flex-column">
+                                        <li class="nav-item">
+                                            <a href="#" class="nav-link">
+                                                Class 
+                                                <span class="float-right badge bg-primary"><%#: Item.Player.Class %></span>
+                                            </a>
+                                        </li>
+                                        <li class="nav-item">
+                                            <a href="#" class="nav-link">
+                                                Contact 
+                                                <span class="float-right badge bg-info"><%#: Item.Player.Contact %></span>
+                                            </a>
+                                        </li>
+                                        <li class="nav-item">
+                                            <a href="#" class="nav-link">
+                                                Team  
+                                                <span class="float-right badge bg-danger"><%#: Item.Player.TeamName %></span>
+                                            </a>
+                                        </li>
+                                        <li class="nav-item">
+                                            <a href="#" class="nav-link">
+                                                Position  
+                                                <span class="float-right badge bg-success"><%#: Item.Player.Position %></span>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <asp:HyperLink CssClass="btn btn-danger" 
+                                                NavigateUrl='<%#: "~/Webforms/SquadsManagement/ManageSquad.aspx?mId=" + Item.SquadMemberId %>' runat="server">
                                                     Remove
                                                 </asp:HyperLink>
-                                            </div>
-                                            <!-- /.description-block -->
-                                        </div>
-                                        <!-- /.col -->
-                                    </div>
-                                    <!-- /.row -->
+                                        </li>
+                                    </ul>
                                 </div>
                             </div>
                             <!-- /.widget-user -->

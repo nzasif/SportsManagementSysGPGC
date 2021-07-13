@@ -5,6 +5,7 @@ using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using SportsManagementSysGPGC.Database;
+using SportsManagementSysGPGC.utils;
 
 namespace SportsManagementSysGPGC
 {
@@ -30,8 +31,13 @@ namespace SportsManagementSysGPGC
 
             squadList.DataBind();
 
-            playerList.DataSource = db.Players.ToList();
-            playerList.DataTextField = "FullName";
+            playerList.DataSource = (from p in db.Players where p.IsRemoved == false select (new PlayersDropDownList
+            {
+                PlayerId = p.PlayerId,
+                TextViewField = p.FullName + " s/o " + p.FatherName + " ( " + p.TeamName + " player)"  
+            })).ToList();
+
+            playerList.DataTextField = "TextViewField";
             playerList.DataValueField = "PlayerId";
 
             playerList.DataBind();
@@ -138,7 +144,7 @@ namespace SportsManagementSysGPGC
             }
 
             // set squad update link
-            squadUpdateLink.NavigateUrl = "~/UpdateSquad.aspx?id=" + sqdId;
+            squadUpdateLink.NavigateUrl = "~/Webforms/SquadsManagement/UpdateSquad.aspx?id=" + sqdId;
         }
     }
 }

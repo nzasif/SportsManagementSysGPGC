@@ -28,7 +28,7 @@ namespace SportsManagementSysGPGC.Database
         public System.DateTime PurchaseDate { get; set; }
         public string Status { get; set; }
         public bool IsAvailable { get; set; }
-        public Nullable<int> Quantity { get; set; }
+        public string Category { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<AssetAssignment> AssetAssignments { get; set; }

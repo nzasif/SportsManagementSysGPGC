@@ -119,7 +119,7 @@ namespace SportsManagementSysGPGC
 
             db.SaveChanges();
 
-            Response.Redirect("~/ManageMatches.aspx?evId=" + match.EventId.ToString());
+            Response.Redirect("~/Webforms/MatchesManagement/ManageMatches.aspx?evId=" + match.EventId.ToString());
         }
 
         protected void DeleteMatch(Object sender, EventArgs e)
@@ -149,7 +149,7 @@ namespace SportsManagementSysGPGC
             db.Matches.Remove(match);
             db.SaveChanges();
 
-            Response.Redirect("~/ManageMatches.aspx?evId=" + match.EventId.ToString());
+            Response.Redirect("~/Webforms/MatchesManagement/ManageMatches.aspx?evId=" + match.EventId.ToString());
         }
     }
 }

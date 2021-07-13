@@ -134,7 +134,7 @@
           <Property Name="PurchaseDate" Type="date" Nullable="false" />
           <Property Name="Status" Type="text" Nullable="false" />
           <Property Name="IsAvailable" Type="bit" Nullable="false" />
-          <Property Name="Quantity" Type="int" />
+          <Property Name="Category" Type="varchar" MaxLength="50" Nullable="false" />
         </EntityType>
         <EntityType Name="Squad">
           <Key>
@@ -503,8 +503,8 @@
           <Property Name="PurchaseDate" Type="DateTime" Nullable="false" Precision="0" />
           <Property Name="Status" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" Nullable="false" />
           <Property Name="IsAvailable" Type="Boolean" Nullable="false" />
-          <Property Name="Quantity" Type="Int32" />
           <NavigationProperty Name="AssetAssignments" Relationship="Self.FK_AssetAssignments_SportAssets" FromRole="SportAssets" ToRole="AssetAssignments" />
+          <Property Name="Category" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
         </EntityType>
         <EntityType Name="Squad">
           <Key>
@@ -844,6 +844,7 @@
           <EntitySetMapping Name="SportAssets">
             <EntityTypeMapping TypeName="SportsDbModels.SportAsset">
               <MappingFragment StoreEntitySet="SportAssets">
+                <ScalarProperty Name="Category" ColumnName="Category" />
                 <ScalarProperty Name="AssetId" ColumnName="AssetId" />
                 <ScalarProperty Name="Name" ColumnName="Name" />
                 <ScalarProperty Name="Brand" ColumnName="Brand" />
@@ -852,7 +853,6 @@
                 <ScalarProperty Name="PurchaseDate" ColumnName="PurchaseDate" />
                 <ScalarProperty Name="Status" ColumnName="Status" />
                 <ScalarProperty Name="IsAvailable" ColumnName="IsAvailable" />
-                <ScalarProperty Name="Quantity" ColumnName="Quantity" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

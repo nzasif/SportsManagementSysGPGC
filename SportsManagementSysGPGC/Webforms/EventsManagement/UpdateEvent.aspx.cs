@@ -100,7 +100,7 @@ namespace SportsManagementSysGPGC
 
             db.SaveChanges();
 
-            Response.Redirect("~/ManageEvents.aspx");
+            Response.Redirect("~/Webforms/EventsManagement/ManageEvents.aspx");
         }
     }
 }
