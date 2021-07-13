@@ -7,7 +7,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace SportsManagementSysGPGC {
+namespace SportsManagementSysGPGC.Webforms.PlayersManagement {
     
     
     public partial class ManagePlayers {

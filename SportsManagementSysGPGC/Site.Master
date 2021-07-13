@@ -19,25 +19,25 @@
     <!-- Google Font: Source Sans Pro -->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
     <!-- Font Awesome -->
-    <link rel="stylesheet" href="Content/plugins/fontawesome-free/css/all.min.css">
+    <link rel="stylesheet" href="~/Content/plugins/fontawesome-free/css/all.min.css">
     <!-- Ionicons -->
     <link rel="stylesheet" href="https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css">
     <!-- Tempusdominus Bootstrap 4 -->
-    <link rel="stylesheet" href="Content/plugins/tempusdominus-bootstrap-4/css/tempusdominus-bootstrap-4.min.css">
+    <link rel="stylesheet" href="~/Content/plugins/tempusdominus-bootstrap-4/css/tempusdominus-bootstrap-4.min.css">
     <!-- iCheck -->
-    <link rel="stylesheet" href="Content/plugins/icheck-bootstrap/icheck-bootstrap.min.css">
+    <link rel="stylesheet" href="~/Content/plugins/icheck-bootstrap/icheck-bootstrap.min.css">
     <!-- JQVMap -->
-    <link rel="stylesheet" href="Content/plugins/jqvmap/jqvmap.min.css">
+    <link rel="stylesheet" href="~/Content/plugins/jqvmap/jqvmap.min.css">
     <!-- Theme style -->
-    <link rel="stylesheet" href="Content/dist/css/adminlte.min.css">
+    <link rel="stylesheet" href="~/Content/dist/css/adminlte.min.css">
     <!-- overlayScrollbars -->
-    <link rel="stylesheet" href="Content/plugins/overlayScrollbars/css/OverlayScrollbars.min.css">
+    <link rel="stylesheet" href="~/Content/plugins/overlayScrollbars/css/OverlayScrollbars.min.css">
     <!-- Daterange picker -->
-    <link rel="stylesheet" href="Content/plugins/daterangepicker/daterangepicker.css">
+    <link rel="stylesheet" href="~/Content/plugins/daterangepicker/daterangepicker.css">
     <!-- summernote -->
-    <link rel="stylesheet" href="Content/plugins/summernote/summernote-bs4.min.css">
+    <link rel="stylesheet" href="~/Content/plugins/summernote/summernote-bs4.min.css">
     <!-- my contents -->
-    <link href="Content/Site.css" rel="stylesheet" />
+    <link href="~/Content/Site.css" rel="stylesheet" />
 </head>
 
 <body class="hold-transition sidebar-mini layout-fixed">
@@ -59,14 +59,30 @@
                     <asp:ScriptReference Name="WebParts.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebParts.js" />
                     <asp:ScriptReference Name="Focus.js" Assembly="System.Web" Path="~/Scripts/WebForms/Focus.js" />
                     <asp:ScriptReference Name="WebFormsBundle" />
-                    <%--Site Scripts--%>
+
+                    <asp:ScriptReference Path="~/Content/plugins/jquery/jquery.slim.min.js"></asp:ScriptReference>
+                    <asp:ScriptReference Path="~/Content/plugins/jquery/jquery.min.js"></asp:ScriptReference>
+                    <asp:ScriptReference Path="~/Content/plugins/bootstrap/js/bootstrap.bundle.min.js"></asp:ScriptReference>
+                    <asp:ScriptReference Path="~/Content/plugins/moment/moment.min.js"></asp:ScriptReference>
+                    <asp:ScriptReference Path="~/Content/plugins/inputmask/jquery.inputmask.min.js"></asp:ScriptReference>
+                    <asp:ScriptReference Path="~/Content/plugins/daterangepicker/daterangepicker.js"></asp:ScriptReference>
+                    <asp:ScriptReference Path="~/Content/plugins/tempusdominus-bootstrap-4/js/tempusdominus-bootstrap-4.min.js"></asp:ScriptReference>
+                    <asp:ScriptReference Path="~/Content/plugins/bootstrap/js/bootstrap.min.js"></asp:ScriptReference>
+
+                    <asp:ScriptReference Path="~/Content/plugins/overlayScrollbars/js/jquery.overlayScrollbars.min.js"></asp:ScriptReference>
+                    <asp:ScriptReference Path="~/Content/plugins/jquery-ui/jquery-ui.min.js"></asp:ScriptReference>
+                    <asp:ScriptReference Path="~/Content/plugins/overlayScrollbars/js/OverlayScrollbars.min.js"></asp:ScriptReference>
+                    <asp:ScriptReference Path="~/Content/plugins/pace-progress/pace.min.js"></asp:ScriptReference>
+
+                    <asp:ScriptReference Path="~/Content/dist/js/adminlte.min.js"></asp:ScriptReference>
                 </Scripts>
             </asp:ScriptManager>
 
 
             <!-- Preloader -->
             <div class="preloader flex-column justify-content-center align-items-center">
-                <img class="animation__shake" src="Content/dist/img/AdminLTELogo.png" alt="AdminLTELogo" height="60" width="60">
+                <asp:Image ImageUrl="~/Content/dist/img/AdminLTELogo.png" runat="server"
+                    Height="60" Width="60" class="animation__shake" />
             </div>
 
             <!-- Navbar -->
@@ -112,7 +128,8 @@
             <aside class="main-sidebar sidebar-dark-primary elevation-4">
                 <!-- Brand Logo -->
                 <a href="index3.html" class="brand-link">
-                    <img src="Content/dist/img/AdminLTELogo.png" alt="AdminLTE Logo" class="brand-image img-circle elevation-3" style="opacity: .8">
+                    <asp:Image ImageUrl="~/Content/dist/img/AdminLTELogo.png" runat="server"
+                        class="brand-image img-circle elevation-3" style="opacity: .8" />
                     <span class="brand-text font-weight-light">GPGC Sports Management Sys.</span>
                 </a>
 
@@ -121,7 +138,7 @@
                     <!-- Sidebar user panel (optional) -->
                     <div class="user-panel mt-3 pb-3 mb-3 d-flex">
                         <div class="image">
-                            <img src="Content/dist/img/user2-160x160.jpg" class="img-circle elevation-2" alt="User Image">
+                            <asp:Image ImageUrl="~/Content/dist/img/AdminLTELogo.png" runat="server" />
                         </div>
                         <div class="info">
                             <a href="#" class="d-block">Admin</a>
@@ -154,7 +171,7 @@
                                 </asp:HyperLink>
                             </li>
 
-                             <li class="nav-item">
+                            <li class="nav-item">
                                 <asp:HyperLink NavigateUrl="~/ScheduleMatches.aspx" runat="server" CssClass="nav-link">
                                 <i class="nav-icon fas fa-calendar"></i>
                                     Schedule Match
@@ -200,17 +217,6 @@
                         <b>Version</b> 3.1.0
                     </div>
     </footer>
-
-    <script src="Content/plugins/jquery/jquery.slim.min.js"></script>
-    <script src="Content/plugins/jquery/jquery.min.js"></script>
-    <script src="Content/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
-    <script src="Content/plugins/moment/moment.min.js"></script>
-    <script src="Content/plugins/inputmask/jquery.inputmask.min.js"></script>
-    <script src="Content/plugins/daterangepicker/daterangepicker.js"></script>
-    <script src="Content/plugins/tempusdominus-bootstrap-4/js/tempusdominus-bootstrap-4.min.js"></script>
-    <script src="Content/plugins/bootstrap/js/bootstrap.min.js"></script>
-   
-
     <!-- Resolve conflict in jQuery UI tooltip with Bootstrap tooltip -->
     <script>
         try {
@@ -219,13 +225,23 @@
 
         }
     </script>
+    <%--    <script src="~/Content/plugins/jquery/jquery.slim.min.js"></script>
+    <script src="~/Content/plugins/jquery/jquery.min.js"></script>
+    <script src="~/Content/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="~/Content/plugins/moment/moment.min.js"></script>
+    <script src="~/Content/plugins/inputmask/jquery.inputmask.min.js"></script>
+    <script src="~/Content/plugins/daterangepicker/daterangepicker.js"></script>
+    <script src="~/Content/plugins/tempusdominus-bootstrap-4/js/tempusdominus-bootstrap-4.min.js"></script>
+    <script src="~/Content/plugins/bootstrap/js/bootstrap.min.js"></script>
 
-    <script src="Content/plugins/overlayScrollbars/js/jquery.overlayScrollbars.min.js"></script>
-    <script src="Content/plugins/jquery-ui/jquery-ui.min.js"></script>
-    <script src="Content/plugins/overlayScrollbars/js/OverlayScrollbars.min.js"></script>
-    <script src="Content/plugins/pace-progress/pace.min.js"></script>
 
-    <script src="Content/dist/js/adminlte.min.js"></script>
+
+    <script src="~/Content/plugins/overlayScrollbars/js/jquery.overlayScrollbars.min.js"></script>
+    <script src="~/Content/plugins/jquery-ui/jquery-ui.min.js"></script>
+    <script src="~/Content/plugins/overlayScrollbars/js/OverlayScrollbars.min.js"></script>
+    <script src="~/Content/plugins/pace-progress/pace.min.js"></script>
+
+    <script src="~/Content/dist/js/adminlte.min.js"></script>--%>
 
     <asp:ContentPlaceHolder ID="scripts" runat="server">
     </asp:ContentPlaceHolder>

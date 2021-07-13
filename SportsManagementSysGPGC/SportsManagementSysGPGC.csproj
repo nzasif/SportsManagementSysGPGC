@@ -171,7 +171,7 @@
     <Content Include="Account\ResetPasswordConfirmation.aspx" />
     <Content Include="Account\TwoFactorAuthenticationSignIn.aspx" />
     <Content Include="Account\VerifyPhoneNumber.aspx" />
-    <Content Include="ManagePlayers.aspx" />
+    <Content Include="Webforms\PlayersManagement\ManagePlayers.aspx" />
     <Content Include="ManageSquad.aspx" />
     <Content Include="UpdateSquad.aspx" />
     <Content Include="AddSquad.aspx" />
@@ -2154,6 +2154,7 @@
     <Content Include="Content\plugins\summernote\summernote.js.map" />
     <Content Include="Content\plugins\summernote\summernote.min.js.map" />
     <Content Include="Content\plugins\toastr\toastr.js.map" />
+    <Content Include="Webforms\PlayersManagement\UpdatePlayers.aspx" />
     <EntityDeploy Include="Database\SportsDb.edmx">
       <Generator>EntityModelCodeGenerator</Generator>
       <LastGenOutput>SportsDb.Designer.cs</LastGenOutput>
@@ -2303,11 +2304,11 @@
     <Compile Include="Account\VerifyPhoneNumber.aspx.designer.cs">
       <DependentUpon>VerifyPhoneNumber.aspx</DependentUpon>
     </Compile>
-    <Compile Include="ManagePlayers.aspx.cs">
+    <Compile Include="Webforms\PlayersManagement\ManagePlayers.aspx.cs">
       <DependentUpon>ManagePlayers.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="ManagePlayers.aspx.designer.cs">
+    <Compile Include="Webforms\PlayersManagement\ManagePlayers.aspx.designer.cs">
       <DependentUpon>ManagePlayers.aspx</DependentUpon>
     </Compile>
     <Compile Include="ManageSquad.aspx.cs">
@@ -2492,6 +2493,13 @@
     </Compile>
     <Compile Include="ViewSwitcher.ascx.designer.cs">
       <DependentUpon>ViewSwitcher.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Webforms\PlayersManagement\UpdatePlayers.aspx.cs">
+      <DependentUpon>UpdatePlayers.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Webforms\PlayersManagement\UpdatePlayers.aspx.designer.cs">
+      <DependentUpon>UpdatePlayers.aspx</DependentUpon>
     </Compile>
   </ItemGroup>
   <ItemGroup>

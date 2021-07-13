@@ -8,9 +8,9 @@ using System.Web.UI.WebControls;
 using SportsManagementSysGPGC.Database;
 using SportsManagementSysGPGC.utils;
 
-namespace SportsManagementSysGPGC
+namespace SportsManagementSysGPGC.Webforms.PlayersManagement
 {
-    public partial class ManagePlayers : System.Web.UI.Page
+    public partial class UpdatePlayers : System.Web.UI.Page
     {
         protected void Page_Load(object sender, EventArgs e)
         {
@@ -25,9 +25,6 @@ namespace SportsManagementSysGPGC
             teamList1.DataSource = ViewModels.GameTypes;
             teamList1.DataBind();
 
-            teamList2.DataSource = ViewModels.GameTypes;
-            teamList2.DataBind();
-
             try
             {
                 var valueCollection = Request.QueryString;
@@ -40,10 +37,15 @@ namespace SportsManagementSysGPGC
 
                     Player player = db.Players.Where(p => p.PlayerId == id).FirstOrDefault();
 
-                    player.IsRemoved = true;
-                    player.LeavingDate = DateTime.Now.Date;
+                    playerName.Text = player.FullName;
+                    pclass.Text = player.Class;
+                    fatherName.Text = player.FullName;
+                    dobTextBox.Text = player.DOB.ToShortDateString();
+                    pPosition.Text = player.Position;
+                    teamList1.SelectedValue = player.TeamName;
+                    contact.Text = player.Contact;
 
-                    db.SaveChanges();
+                    playerIdLabel.Text = player.PlayerId.ToString();                   
                 }
             }
             catch (Exception)
@@ -52,24 +54,7 @@ namespace SportsManagementSysGPGC
             }
         }
 
-        // find squad members
-        protected void FindTeam(Object sender, EventArgs e)
-        {
-            // take the selected squad from dropdown
-            string teamName = teamList2.SelectedValue;
-            
-            if (string.IsNullOrEmpty(teamName))
-            {
-                // not found
-                return;
-            }
-
-            populateRepeater(teamName);
-        }
-
-        // add player to squad...
-        // or add SquadMember
-        protected void AddPlayer(Object sender, EventArgs e)
+        protected void EditPlayer(Object sender, EventArgs e)
         {
             string teamName = teamList1.SelectedValue;
             string pname = playerName.Text;
@@ -88,6 +73,21 @@ namespace SportsManagementSysGPGC
                 return;
             }
 
+            var db = new SportsDb();
+            DateTime d = Helper.parseDate(dob);
+
+            int id = int.Parse(playerIdLabel.Text);
+
+            Player player = db.Players.Where(p => p.PlayerId == id).FirstOrDefault();
+
+            player.FullName = pname;
+            player.FatherName = fname;
+            player.Contact = cont;
+            player.Class = pClass;
+            player.Position = position;
+            player.DOB = d;
+            player.TeamName = teamName;
+
             string fileName = null;
 
             if (playerImg.HasFile)
@@ -99,29 +99,15 @@ namespace SportsManagementSysGPGC
                 playerImg.SaveAs(Server.MapPath( "~/" + fileName ));
 
                 FileUpLoadValidator.Visible = false;
+
+                player.ImgUrl = fileName;
             }
-
-            var db = new SportsDb();
-            DateTime d = Helper.parseDate(dob);
-
-            db.Players.Add(new Player
-            {
-                FullName = pname,
-                FatherName = fname,
-                Contact = cont,
-                Class = pClass,
-                Position = position,
-                DOB = d,
-                JoiningDate = DateTime.Now.Date,
-                TeamName = teamName,
-                ImgUrl = fileName,
-                IsRemoved = false,
-                LeavingDate = DateTime.Now.Date
-            });
 
             try
             {
                 db.SaveChanges();
+
+                Response.Redirect("~/Webforms/PlayersManagement/ManagePlayers.aspx");
 
             } catch(Exception er)
             {
@@ -129,24 +115,24 @@ namespace SportsManagementSysGPGC
                 error_msg.Text = er.Message;
             }
 
-            populateRepeater();
         }
 
-        private void populateRepeater(string teamName = null)
+        protected void RemovePlayer(Object sender, EventArgs e)
         {
             var db = new SportsDb();
 
-            if (teamName != null)
-            {
-                PlayersRepeater.DataSource = db.Players.Where(p => p.TeamName == teamName).ToList();
-            }
-            else
-            {
-                PlayersRepeater.DataSource = db.Players.ToList();
-            }
+            int id = int.Parse(playerIdLabel.Text);
 
-            PlayersRepeater.DataBind();
+            Player player = db.Players.Where(p => p.PlayerId == id).FirstOrDefault();
+
+            player.IsRemoved = true;
+            player.LeavingDate = DateTime.Now.Date;
+
+            db.SaveChanges();
+
+            Response.Redirect("~/Webforms/PlayersManagement/ManagePlayers.aspx");
 
         }
+
     }
 }

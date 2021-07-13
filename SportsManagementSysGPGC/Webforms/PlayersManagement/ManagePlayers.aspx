@@ -1,4 +1,5 @@
-﻿<%@ Page MasterPageFile="~/Site.Master" Language="C#" AutoEventWireup="true" CodeBehind="ManagePlayers.aspx.cs" Inherits="SportsManagementSysGPGC.ManagePlayers" %>
+﻿<%@ Page MasterPageFile="~/Site.Master" Language="C#" AutoEventWireup="true" CodeBehind="ManagePlayers.aspx.cs" 
+    Inherits="SportsManagementSysGPGC.Webforms.PlayersManagement.ManagePlayers" %>
 
 <asp:Content ContentPlaceHolderID="MainContent" runat="server">
     <section class="content">
@@ -71,7 +72,8 @@
                             <div class="input-group-prepend">
                                 <span class="input-group-text"><i class="far fa-calendar-alt"></i></span>
                             </div>
-                            <asp:TextBox ID="dobTextBox" class="form-control" data-inputmask-alias="datetime" data-inputmask-inputformat="dd/mm/yyyy" data-mask="" runat="server" />
+                            <asp:TextBox ID="dobTextBox" class="form-control" data-inputmask-alias="datetime" 
+                                data-inputmask-inputformat="dd/mm/yyyy" data-mask="" runat="server" />
                         </div>
                     </div>
 
@@ -164,7 +166,8 @@
                                         <div class="col-sm-4">
                                             <div class="description-block">
                                                 <asp:HyperLink
-                                                    NavigateUrl='<%#: "~/UpdatePlayer.aspx?id=" + Item.PlayerId %>' runat="server">
+                                                    NavigateUrl='<%#: "~/Webforms/PlayersManagement/UpdatePlayers.aspx?id=" + Item.PlayerId %>'
+                                                    runat="server">
                                                     Update
                                                 </asp:HyperLink>
                                             </div>
