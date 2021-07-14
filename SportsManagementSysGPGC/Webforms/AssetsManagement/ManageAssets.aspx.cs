@@ -14,9 +14,6 @@ namespace SportsManagementSysGPGC.Webforms.AssetsManagement
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-            error_msg.Visible = false;
-            success_msg.Visible = false;
-
             if (Page.IsPostBack)
             {
                 return;
@@ -49,10 +46,7 @@ namespace SportsManagementSysGPGC.Webforms.AssetsManagement
 
                 return;
             }
-
-            success_msg.Visible = false;
-            error_msg.Visible = false;
-
+            
             string type = typesList1.SelectedValue;
             string name = assetName.Text;
             string brand = assetBrand.Text;
@@ -65,9 +59,7 @@ namespace SportsManagementSysGPGC.Webforms.AssetsManagement
                  || string.IsNullOrEmpty(price) || string.IsNullOrEmpty(code) || string.IsNullOrEmpty(stats)
                   || string.IsNullOrEmpty(pdate))
             {
-                error_msg.Text = "All fields are required.";
-                error_msg.Visible = true;
-
+                showMsg(Constants.css_error);
                 return;
             }
 
@@ -92,21 +84,13 @@ namespace SportsManagementSysGPGC.Webforms.AssetsManagement
             {
                 db.SaveChanges();
 
-                typesList1.SelectedValue = "";
-                assetName.Text = "";
-                assetBrand.Text = "";
-                unitPri.Text = "";
-                assetCode.Text = "";
-                status.Text = "";
-                purchaseDate.Text = "";
+                clearInputs();
 
-                success_msg.Visible = true;
-                success_msg.Text = "Successfully added";
+                showMsg(Constants.css_success, "Successfully added");
             }
             catch (Exception er)
             {
-                error_msg.Visible = true;
-                error_msg.Text = er.Message;
+                showMsg(Constants.css_error, er.Message);
             }
 
             populateRepeater();
@@ -125,8 +109,7 @@ namespace SportsManagementSysGPGC.Webforms.AssetsManagement
 
             if (asset == null)
             {
-                error_msg.Visible = true;
-                error_msg.Text = "Not found";
+                showMsg(Constants.css_error, "Not found");
 
                 return;
             }
@@ -148,9 +131,6 @@ namespace SportsManagementSysGPGC.Webforms.AssetsManagement
         // do update
         private void EditAsset()
         {
-            success_msg.Visible = false;
-            error_msg.Visible = false;
-
             string assetId = assetIdTextBox.Text;
 
             string type = typesList1.SelectedValue;
@@ -165,8 +145,7 @@ namespace SportsManagementSysGPGC.Webforms.AssetsManagement
                  || string.IsNullOrEmpty(price) || string.IsNullOrEmpty(code) || string.IsNullOrEmpty(stats)
                   || string.IsNullOrEmpty(pdate))
             {
-                error_msg.Text = "All fields are required.";
-                error_msg.Visible = true;
+                showMsg(Constants.css_error);
 
                 return;
             }
@@ -192,16 +171,9 @@ namespace SportsManagementSysGPGC.Webforms.AssetsManagement
             {
                 db.SaveChanges();
 
-                typesList1.SelectedValue = "";
-                assetName.Text = "";
-                assetBrand.Text = "";
-                unitPri.Text = "";
-                assetCode.Text = "";
-                status.Text = "";
-                purchaseDate.Text = "";
+                showMsg(Constants.css_success, "Successfully Updated");
 
-                success_msg.Visible = true;
-                success_msg.Text = "Successfully Updated";
+                clearInputs();
 
                 // when edit completes
                 formTitle.Text = "Add New Asset";
@@ -213,8 +185,7 @@ namespace SportsManagementSysGPGC.Webforms.AssetsManagement
             }
             catch (Exception er)
             {
-                error_msg.Visible = true;
-                error_msg.Text = er.Message;
+                showMsg(Constants.css_error, er.Message);
             }
 
             populateRepeater();
@@ -232,9 +203,7 @@ namespace SportsManagementSysGPGC.Webforms.AssetsManagement
 
             if (asset == null)
             {
-                error_msg.Visible = true;
-                error_msg.Text = "Not found";
-
+                showMsg(Constants.css_error, "Not found");
                 return;
             }
 
@@ -260,6 +229,24 @@ namespace SportsManagementSysGPGC.Webforms.AssetsManagement
             AssetsRepeater.DataSource = db.SportAssets.Where(ast => ast.Category == t).ToList();
             AssetsRepeater.DataBind();
 
+        }
+
+        private void clearInputs()
+        {
+            typesList1.SelectedValue = "";
+            assetName.Text = "";
+            assetBrand.Text = "";
+            unitPri.Text = "";
+            assetCode.Text = "";
+            status.Text = "";
+            purchaseDate.Text = "";
+        }
+
+        private void showMsg(string cssClass, string msg = "All fields are required")
+        {
+            msgLabel.Visible = true;
+            msgLabel.Text = msg;
+            msgLabel.CssClass = cssClass;
         }
     }
 }

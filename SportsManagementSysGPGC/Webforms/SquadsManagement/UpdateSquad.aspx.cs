@@ -84,5 +84,20 @@ namespace SportsManagementSysGPGC
 
             Response.Redirect("~/Webforms/SquadsManagement/ManageSquad.aspx");
         }
+
+        protected void RemoveSquad(Object sender, EventArgs e)
+        {
+            string sqdId = sqdIdLabel.Text;
+
+            int sId = int.Parse(sqdId);
+
+            var db = new SportsDb();
+            var sq = db.Squads.Where(s => s.SquadId == sId).FirstOrDefault();
+
+            db.Squads.Remove(sq);
+            db.SaveChanges();
+
+            Response.Redirect("~/Webforms/SquadsManagement/ManageSquad.aspx");
+        }
     }
 }

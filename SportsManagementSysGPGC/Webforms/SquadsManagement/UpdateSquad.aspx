@@ -32,6 +32,7 @@
                             </div>
                             <div class="card-footer">
                                 <asp:Button runat="server" Text="Update" CssClass="btn btn-primary" OnClick="EditSquad" />
+                                <asp:Button runat="server" Text="Remove" CssClass="btn btn-danger" OnClick="RemoveSquad" />
                             </div>
 
                         </div>

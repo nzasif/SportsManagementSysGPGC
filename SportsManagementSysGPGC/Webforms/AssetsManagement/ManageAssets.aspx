@@ -12,8 +12,7 @@
 
             <div class="card-body">
                 <div class="form-group">
-                    <asp:Label ID="success_msg" runat="server" class="alert alert-success" />
-                    <asp:Label ID="error_msg" runat="server" class="alert alert-danger" />
+                    <asp:Label ID="msgLabel" Visible="false" runat="server" />
                 </div>
                 <div class="row">
                     <div class="col-4">

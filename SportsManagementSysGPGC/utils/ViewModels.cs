@@ -5,6 +5,11 @@ using System.Web;
 
 namespace SportsManagementSysGPGC.utils
 {
+    public static class Constants
+    {
+        public static string css_error = "alert alert-danger";
+        public static string css_success = "alert alert-success";
+    }
     public static class ViewModels
     {
         public static List<string> GameTypes = new List<string>
@@ -27,9 +32,21 @@ namespace SportsManagementSysGPGC.utils
         };
     }
 
+    public class MatchesDropDownList
+    {
+        public int MatchId { get; set; }
+        public string TextViewField { get; set; }
+    }
+
     public class PlayersDropDownList
     {
         public int PlayerId { get; set; }
+        public string TextViewField { get; set; }
+    }
+
+    public class AssetsAssignmentModel
+    {
+        public int assetId { get; set; }
         public string TextViewField { get; set; }
     }
 }

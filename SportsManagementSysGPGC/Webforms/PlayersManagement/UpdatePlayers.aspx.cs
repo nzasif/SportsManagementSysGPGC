@@ -94,9 +94,9 @@ namespace SportsManagementSysGPGC.Webforms.PlayersManagement
             {
                 //fileName = Path.GetFileName(playerImg.PostedFile.FileName);
 
-                fileName = "Content/imgs/" + Guid.NewGuid().ToString() + playerImg.FileName;
+                fileName = "~/Content/imgs/" + Guid.NewGuid().ToString() + playerImg.FileName;
 
-                playerImg.SaveAs(Server.MapPath( "~/" + fileName ));
+                playerImg.SaveAs(Server.MapPath(fileName ));
 
                 FileUpLoadValidator.Visible = false;
 

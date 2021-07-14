@@ -84,8 +84,8 @@
                                             </a>
                                         </li>
                                         <li>
-                                            <asp:HyperLink CssClass="btn btn-danger" 
-                                                NavigateUrl='<%#: "~/Webforms/SquadsManagement/ManageSquad.aspx?mId=" + Item.SquadMemberId %>' runat="server">
+                                            <asp:HyperLink CssClass="btn btn-danger" runat="server"
+                                                NavigateUrl='<%#: "~/Webforms/SquadsManagement/ManageSquad.aspx?mId=" + Item.SquadMemberId %>' >
                                                     Remove
                                                 </asp:HyperLink>
                                         </li>
