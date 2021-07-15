@@ -17,22 +17,10 @@ namespace SportsManagementSysGPGC.Webforms.AssetsManagement
             {
                 return;
             }
-
+            
             var db = new SportsDb();
 
-            assetDropdown.DataSource = (from a in db.SportAssets
-                                        where a.IsAvailable == true
-                                        select new AssetsAssignmentModel
-                                        {
-                                            assetId = a.AssetId,
-                                            TextViewField = a.Name + " [ brand: " + a.Brand + " ] [ code: " + 
-                                            a.Code + " ] "
-                                        }).ToList();
-
-            assetDropdown.DataValueField = "AssetId";
-            assetDropdown.DataTextField = "DropdownTextField";
-
-            assetDropdown.DataBind();
+            populateAssetDropdown(db);
 
             playerListDropdown.DataSource = (from p in db.Players
                                      where p.IsRemoved == false
@@ -42,19 +30,21 @@ namespace SportsManagementSysGPGC.Webforms.AssetsManagement
                                          TextViewField = p.FullName + " s/o " + p.FatherName + " (" + p.TeamName + " player)"
                                      })).ToList();
 
-            playerListDropdown.DataTextField = "TextViewField";
             playerListDropdown.DataValueField = "PlayerId";
+            playerListDropdown.DataTextField = "TextViewField";
 
             playerListDropdown.DataBind();
 
 
+            var currentDate = DateTime.Now.Date;
+
             matchesDropdown.DataSource = (from m in db.Matches
-                                          where m.Date >= DateTime.Now.Date
+                                          where m.Date >= currentDate
                                           select (new MatchesDropDownList
                                           {
                                               MatchId = m.MatchId,
                                               TextViewField = m.Type + " Match vs " + m.Opponent + " [ " +
-                                              m.Date + ", " + m.Time + " ] ( " + m.Event.Name + " )"
+                                              m.Date + ", " + m.Time + " ] ( Event: " + m.Event.Name + " )"
                                              })).ToList();
 
             matchesDropdown.DataValueField = "MatchId";
@@ -62,6 +52,8 @@ namespace SportsManagementSysGPGC.Webforms.AssetsManagement
 
             matchesDropdown.DataBind();
         }
+
+
 
         protected void DoAssign(object s, EventArgs e)
         {
@@ -93,7 +85,7 @@ namespace SportsManagementSysGPGC.Webforms.AssetsManagement
                 return;
             }
 
-            db.AssetAssignments.Add(new AssetAssignment
+            var assetAssignment = db.AssetAssignments.Add(new AssetAssignment
             {
                 PlayerId = pId,
                 AssetId = aId,
@@ -106,7 +98,28 @@ namespace SportsManagementSysGPGC.Webforms.AssetsManagement
             asst.IsAvailable = false;
 
             db.SaveChanges();
+
+            success_msg.Visible = true;
+            success_msg.Text = "Asset assigned successfully. Assignment Id = " + assetAssignment.AssignmentId.ToString();
+
+            populateAssetDropdown(db);
         }
 
+        private void populateAssetDropdown(SportsDb db)
+        {
+            assetDropdown.DataSource = (from a in db.SportAssets
+                                        where a.IsAvailable == true
+                                        select new AssetsAssignmentModel
+                                        {
+                                            assetId = a.AssetId,
+                                            TextViewField = a.Name + " [ brand: " + a.Brand + " ] [ code: " +
+                                            a.Code + " ] "
+                                        }).ToList();
+
+            assetDropdown.DataValueField = "AssetId";
+            assetDropdown.DataTextField = "TextViewField";
+
+            assetDropdown.DataBind();
+        }
     }
 }

@@ -13,6 +13,24 @@ namespace SportsManagementSysGPGC {
     public partial class SiteMaster {
         
         /// <summary>
+        /// customLinkPlaceHolder1 control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.ContentPlaceHolder customLinkPlaceHolder1;
+        
+        /// <summary>
+        /// customLinkPlaceHolder2 control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.ContentPlaceHolder customLinkPlaceHolder2;
+        
+        /// <summary>
         /// MainContent control.
         /// </summary>
         /// <remarks>

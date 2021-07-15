@@ -1,5 +1,10 @@
-﻿<%@ Page Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="AssignAsset.aspx.cs" 
+﻿<%@ Page Title="Asset Assignment" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="AssignAsset.aspx.cs" 
     Inherits="SportsManagementSysGPGC.Webforms.AssetsManagement.AssignAsset" %>
+
+<asp:Content ContentPlaceHolderID="customLinkPlaceHolder1" runat="server">
+    <asp:HyperLink runat="server" NavigateUrl="~/Webforms/AssetsManagement/ManageAssets.aspx" 
+        Text="Manage Assets" />
+</asp:Content>
 
 <asp:Content ContentPlaceHolderID="MainContent" runat="server">
     <section class="content">
@@ -11,15 +16,15 @@
                     <div class="card card-primary">
                         <div class="card-header">
                             <h3 class="card-title">
-                                Asset Assignment
+                                Assign Asset
                             </h3>
                         </div>
                         <!-- /.card-header -->
                         <!-- form start -->
                         <div class="card-body">
                             <div class="form-group">
-                                <asp:Label ID="success_msg" runat="server" class="alert alert-success" />
-                                <asp:Label ID="error_msg" runat="server" class="alert alert-danger" />
+                                <asp:Label ID="success_msg" runat="server" class="alert alert-success" Visible="false" />
+                                <asp:Label ID="error_msg" runat="server" class="alert alert-danger" Visible="false"/>
                             </div>
                             <div class="form-group">
                                 <label for="">Select Match for which assets has been assign.</label>
@@ -36,7 +41,7 @@
                             </div>
 
                             <div class="card-footer">
-                                <asp:Button runat="server" Text="Submit" CssClass="btn btn-primary" OnClick="EnterAssignment" />
+                                <asp:Button runat="server" Text="Submit" CssClass="btn btn-primary" OnClick="DoAssign" />
                             </div>
 
                         </div>

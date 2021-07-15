@@ -14,6 +14,11 @@ namespace SportsManagementSysGPGC.Database
     
     public partial class Match
     {
+        public Match()
+        {
+            this.AssetAssignments = new HashSet<AssetAssignment>();
+        }
+
         public int MatchId { get; set; }
         public string Type { get; set; }
         public System.DateTime Date { get; set; }
@@ -25,5 +30,8 @@ namespace SportsManagementSysGPGC.Database
         public int EventId { get; set; }
     
         public virtual Event Event { get; set; }
+
+        public virtual ICollection<AssetAssignment> AssetAssignments { get; set; }
+
     }
 }

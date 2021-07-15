@@ -1,6 +1,11 @@
 ﻿<%@ Page Title="Manage Sports Asset" MasterPageFile="~/Site.Master" Language="C#" AutoEventWireup="true" CodeBehind="ManageAssets.aspx.cs"
     Inherits="SportsManagementSysGPGC.Webforms.AssetsManagement.ManageAssets" %>
 
+<asp:Content ContentPlaceHolderID="customLinkPlaceHolder1" runat="server">
+    <asp:HyperLink runat="server" NavigateUrl="~/Webforms/AssetsManagement/AssignAsset.aspx"
+        Text="Assign Assets" />
+</asp:Content>
+
 <asp:Content ContentPlaceHolderID="MainContent" runat="server">
     <section class="content">
         <div class="card">
@@ -19,7 +24,7 @@
                         <div class="form-group">
                             <label for="">Name/Title: </label>
                             <asp:TextBox ID="assetName" class="form-control" placeholder="Enter Name..." runat="server" />
-                            
+
                             <asp:TextBox ID="assetIdTextBox" Visible="false" runat="server" />
                         </div>
                     </div>
@@ -61,7 +66,7 @@
                     <div class="col-4">
                         <div class="form-group">
                             <label for="">Status: </label>
-                            <asp:TextBox ID="status" class="form-control" 
+                            <asp:TextBox ID="status" class="form-control"
                                 placeholder="e.g good, best, old, new..." runat="server" />
                         </div>
                     </div>
@@ -91,9 +96,9 @@
         <div class="card">
             <div class="card-header">
                 <div class="row">
-                    <h3 class="card-title col-4">
+                    <h2 class="card-title col-4">
                         Assets
-                    </h3>
+                    </h2>
                 </div>
                 <div class="card-tools">
                     Select Category:
@@ -132,14 +137,26 @@
                                     <td><%#: Item.Category %></td>
                                     <td><%#: Item.PurchaseDate.ToShortDateString() %></td>
                                     <td><%#: Item.Status %></td>
-                                    <td><%# (Item.IsAvailable == true) ? "Yes" : "No" %></td>
-
                                     <td>
-                                        <asp:Button runat="server" Text="Edit" CssClass="btn btn-secondary"
+                                        <span class='badge p-2 m-1 <%#: (Item.IsAvailable == true) ? "bg-success" : "bg-danger" %>'>
+                                            <%#: (Item.IsAvailable == true) ? "Yes" : "No" %>
+                                        </span>
+                                        <br />
+                                        <asp:HyperLink runat="server" Visible="<%# !(Item.IsAvailable) %>"
+                                            NavigateUrl='<%#: "~/Webforms/AssetsManagement/ReturnAsset.aspx?id=" + Item.AssetId %>'
+                                            Text="Return Asset" CssClass="btn btn-outline-info" />
+                                    </td>
+                                    <td>
+                                        <asp:HyperLink runat="server"
+                                            NavigateUrl='<%#: "~/Webforms/AssetsManagement/ViewAssetHistory.aspx?id=" + Item.AssetId %>'
+                                            Text="View history" CssClass="btn btn-outline-info" />
+                                        &nbsp;&nbsp;&nbsp;
+                                        <asp:Button runat="server" Text="Edit" CssClass="btn btn-outline-info"
                                             OnClick="PrepareForEdit" CommandArgument='<%#: Item.AssetId %>' />
                                         &nbsp;&nbsp;&nbsp;&nbsp;
                                         <asp:Button runat="server" Text="X" CssClass="btn btn-danger"
-                                            OnClick="DeleteAsset" CommandArgument='<%#: Item.AssetId %>' />
+                                            OnClick="DeleteAsset" CommandArgument='<%#: Item.AssetId %>'
+                                            Visible="<%# Item.IsAvailable %>" />
                                     </td>
                                 </tr>
                             </ItemTemplate>

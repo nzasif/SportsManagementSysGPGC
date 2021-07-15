@@ -12,7 +12,6 @@
                             <h3 class="card-title">Schedule Match</h3>
                         </div>
                         <!-- /.card-header -->
-                        <!-- form start -->
                         <div class="card-body">
                             <div class="form-group">
                                 <asp:Label ID="success_msg2" runat="server" class="alert alert-success" />

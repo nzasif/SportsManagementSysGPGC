@@ -21,16 +21,17 @@
                         <!-- form start -->
                         <div class="card-body">
                             <div class="form-group">
-                                <asp:Label ID="success_msg" runat="server" class="alert alert-success" />
-                                <asp:Label ID="error_msg" runat="server" class="alert alert-danger" />
+                                <asp:Label ID="success_msg" Visible="false" runat="server" class="alert alert-success" />
+                                <asp:Label ID="error_msg" Visible="false" runat="server" class="alert alert-danger" />
                             </div>
                             <div class="form-group">
                                 <label for="">Asset Current Condition.</label>
-                                <asp:TextBox class="form-control" runat="server" ID="returnStatus" />
+                                <asp:TextBox class="form-control" runat="server" ID="returnStatus" TextMode="MultiLine" />
                             </div>
                             <asp:TextBox ID="assignmentId" Visible="false" runat="server" />
                             <div class="card-footer">
-                                <asp:Button runat="server" Text="Submit" CssClass="btn btn-primary" OnClick="UpdateAssignment" />
+                                <asp:Button runat="server" Text="Submit" CssClass="btn btn-primary" 
+                                    OnClick="UpdateAssignment" />
                             </div>
                         </div>
                     </div>
