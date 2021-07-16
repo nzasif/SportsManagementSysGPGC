@@ -7,8 +7,8 @@ namespace SportsManagementSysGPGC.utils
 {
     public static class Constants
     {
-        public static string css_error = "alert alert-danger";
-        public static string css_success = "alert alert-success";
+        public static string css_error = "alert alert-danger alert-dismissible fade show";
+        public static string css_success = "alert alert-success alert-dismissible fade show";
     }
     public static class ViewModels
     {

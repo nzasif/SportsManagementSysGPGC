@@ -36,6 +36,8 @@
     <link rel="stylesheet" href="~/Content/plugins/daterangepicker/daterangepicker.css">
     <!-- summernote -->
     <link rel="stylesheet" href="~/Content/plugins/summernote/summernote-bs4.min.css">
+    <link href="Content/plugins/select2/css/select2.min.css" rel="stylesheet" />
+    <link href="Content/plugins/select2-bootstrap4-theme/select2-bootstrap4.min.css" rel="stylesheet" />
     <!-- my contents -->
     <link href="~/Content/Site.css" rel="stylesheet" />
 </head>
@@ -63,6 +65,7 @@
                     <asp:ScriptReference Path="~/Content/plugins/jquery/jquery.slim.min.js"></asp:ScriptReference>
                     <asp:ScriptReference Path="~/Content/plugins/jquery/jquery.min.js"></asp:ScriptReference>
                     <asp:ScriptReference Path="~/Content/plugins/bootstrap/js/bootstrap.bundle.min.js"></asp:ScriptReference>
+                    <asp:ScriptReference Path="~/Content/plugins/select2/js/select2.full.min.js"></asp:ScriptReference>
                     <asp:ScriptReference Path="~/Content/plugins/moment/moment.min.js"></asp:ScriptReference>
                     <asp:ScriptReference Path="~/Content/plugins/inputmask/jquery.inputmask.min.js"></asp:ScriptReference>
                     <asp:ScriptReference Path="~/Content/plugins/daterangepicker/daterangepicker.js"></asp:ScriptReference>
@@ -129,7 +132,7 @@
                 <!-- Brand Logo -->
                 <a href="index3.html" class="brand-link">
                     <asp:Image ImageUrl="~/Content/dist/img/AdminLTELogo.png" runat="server"
-                        class="brand-image img-circle elevation-3" style="opacity: .8" />
+                        class="brand-image img-circle elevation-3" Style="opacity: .8" />
                     <span class="brand-text font-weight-light">GPGC Sports Management Sys.</span>
                 </a>
 
@@ -153,7 +156,7 @@
                             <li class="nav-item">
                                 <asp:HyperLink NavigateUrl="~/Webforms/EventsManagement/AddEvent.aspx" runat="server" CssClass="nav-link">
                                 <i class="nav-icon fas fa-plus-circle"></i>
-                                    Add Events
+                                    Add Event
                                 </asp:HyperLink>
                             </li>
 
@@ -178,6 +181,19 @@
                                 </asp:HyperLink>
                             </li>
 
+                            <li class="nav-item">
+                                <asp:HyperLink NavigateUrl="~/Webforms/AssetsManagement/ManageAssets.aspx" runat="server" CssClass="nav-link">
+                                <i class="nav-icon fas fa-screwdriver"></i>
+                                    Manage Assets
+                                </asp:HyperLink>
+                            </li>
+
+                            <li class="nav-item">
+                                <asp:HyperLink NavigateUrl="~/Webforms/AssetsManagement/AssignAsset.aspx" runat="server" CssClass="nav-link">
+                                <i class="nav-icon fas fa-tasks"></i>
+                                    Assets Assigment
+                                </asp:HyperLink>
+                            </li>
                         </ul>
                     </nav>
                     <!-- /.sidebar-menu -->

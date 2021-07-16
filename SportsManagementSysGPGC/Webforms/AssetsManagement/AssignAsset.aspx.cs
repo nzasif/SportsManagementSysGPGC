@@ -63,9 +63,7 @@ namespace SportsManagementSysGPGC.Webforms.AssetsManagement
 
             if (string.IsNullOrEmpty(assetId) || string.IsNullOrEmpty(playerId) || string.IsNullOrEmpty(matchId) )
             {
-                error_msg.Visible = true;
-                error_msg.Text = "All fields required..";
-
+                showAlert(Constants.css_error, "All fields required..");
                 return;
             }
 
@@ -79,8 +77,7 @@ namespace SportsManagementSysGPGC.Webforms.AssetsManagement
 
             if (asst == null)
             {
-                error_msg.Visible = true;
-                error_msg.Text = "Asset not found..";
+                showAlert(Constants.css_error, "Asset Not found!");
 
                 return;
             }
@@ -97,10 +94,17 @@ namespace SportsManagementSysGPGC.Webforms.AssetsManagement
 
             asst.IsAvailable = false;
 
-            db.SaveChanges();
+            try
+            {
+                db.SaveChanges();
 
-            success_msg.Visible = true;
-            success_msg.Text = "Asset assigned successfully. Assignment Id = " + assetAssignment.AssignmentId.ToString();
+                showAlert(Constants.css_success,
+                    "Asset assigned successfully. Assignment Id = " + assetAssignment.AssignmentId.ToString());
+            }
+            catch (Exception er)
+            {
+                showAlert(Constants.css_error, er.Message);
+            }
 
             populateAssetDropdown(db);
         }
@@ -120,6 +124,15 @@ namespace SportsManagementSysGPGC.Webforms.AssetsManagement
             assetDropdown.DataTextField = "TextViewField";
 
             assetDropdown.DataBind();
+        }
+
+        private void showAlert(string css, string msg)
+        {
+            alertBox.Visible = true;
+
+            alertBox.CssClass = css;
+            
+            status_msg.Text = msg;
         }
     }
 }

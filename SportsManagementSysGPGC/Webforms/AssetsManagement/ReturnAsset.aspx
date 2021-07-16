@@ -1,5 +1,10 @@
-﻿<%@ Page Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="ReturnAsset.aspx.cs" 
+﻿<%@ Page Title="Return Asset" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="ReturnAsset.aspx.cs" 
     Inherits="SportsManagementSysGPGC.Webforms.AssetsManagement.ReturnAsset" %>
+
+<asp:Content ContentPlaceHolderID="customLinkPlaceHolder1" runat="server">
+    <asp:HyperLink runat="server" NavigateUrl="~/Webforms/AssetsManagement/ManageAssets.aspx"
+        Text="Manage Assets" />
+</asp:Content>
 
 <asp:Content ContentPlaceHolderID="MainContent" runat="server">
     <section class="content">
@@ -20,17 +25,19 @@
                         <!-- /.card-header -->
                         <!-- form start -->
                         <div class="card-body">
-                            <div class="form-group">
-                                <asp:Label ID="success_msg" Visible="false" runat="server" class="alert alert-success" />
-                                <asp:Label ID="error_msg" Visible="false" runat="server" class="alert alert-danger" />
-                            </div>
+                            <asp:Panel ID="alertBox" runat="server" role="alert" Visible="false">
+                                <asp:Label ID="status_msg" runat="server" />
+                                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                    <span aria-hidden="true">&times;</span>
+                                </button>
+                            </asp:Panel>
                             <div class="form-group">
                                 <label for="">Asset Current Condition.</label>
                                 <asp:TextBox class="form-control" runat="server" ID="returnStatus" TextMode="MultiLine" />
                             </div>
                             <asp:TextBox ID="assignmentId" Visible="false" runat="server" />
                             <div class="card-footer">
-                                <asp:Button runat="server" Text="Submit" CssClass="btn btn-primary" 
+                                <asp:Button runat="server" Text="Confirm" CssClass="btn btn-primary" 
                                     OnClick="UpdateAssignment" />
                             </div>
                         </div>

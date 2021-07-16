@@ -1,4 +1,5 @@
-﻿<%@ Page Title="Asset Assignment History" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="ViewAssetHistory.aspx.cs" Inherits="SportsManagementSysGPGC.Webforms.AssetsManagement.ViewAssetHistory" %>
+﻿<%@ Page Title="Asset Assignment History" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true"
+    CodeBehind="ViewAssetHistory.aspx.cs" Inherits="SportsManagementSysGPGC.Webforms.AssetsManagement.ViewAssetHistory" %>
 
 <asp:Content ContentPlaceHolderID="customLinkPlaceHolder1" runat="server">
     <asp:HyperLink runat="server" NavigateUrl="~/Webforms/AssetsManagement/ManageAssets.aspx"
@@ -16,21 +17,32 @@
     <section class="content">
         <!-- Default box -->
         <div class="card">
-            <div class="card-header">
-                <div>
-                    <h4>Showing history for: </h4>
+            <div class="card-header row">
+                <div class="col-md-5">
+                    <h5>Showing history for: </h5>
                     <asp:Label ID="assetTitleLabel" runat="server" CssClass="card-title" />
                 </div>
-                <div class="card-tools">
-                    Select Category:
-                        <asp:DropDownList ID="assetDropdown" runat="server" />
-                    <asp:Button runat="server" Text="Find" OnClick="FindAsset" />
+                <div class="form-group col-md-6 offset-1">
+                            <label>Select Category:</label>
+                    <div class="row">
+                        <div class="col-md-10">
+                            <asp:DropDownList ID="assetDropdown" runat="server" CssClass="form-control select2" Style="width: 100%;" />
+                        </div>
+                        <div class="col-md-2">
+                            <asp:Button runat="server" Text="Find" OnClick="FindAsset" CssClass="btn btn-outline-info" />
+                        </div>
+                    </div>
                 </div>
             </div>
+        </div>
+        <div class="card">
             <div class="card-body p-0">
-                <div>
-                    <asp:Label ID="error_msg" runat="server" class="alert alert-danger" Visible="false" />
-                </div>
+                <asp:Panel ID="alertBox" runat="server" role="alert" Visible="false">
+                    <asp:Label ID="status_msg" runat="server" />
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </asp:Panel>
                 <table class="table table-bordered">
                     <thead>
                         <tr>
@@ -78,4 +90,18 @@
             </div>
         </div>
     </section>
+</asp:Content>
+<asp:Content ContentPlaceHolderID="scripts" runat="server">
+    <script>
+        $(function () {
+            //Initialize Select2 Elements
+            $('.select2').select2();
+
+            //Initialize Select2 Elements
+            $('.select2bs4').select2({
+                theme: 'bootstrap4'
+            });
+        });
+
+    </script>
 </asp:Content>

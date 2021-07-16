@@ -14,7 +14,7 @@
         <EntityTypeShape EntityType="SportsDbModels.Event" Width="1.5" PointX="1.5" PointY="13.875" />
         <EntityTypeShape EntityType="SportsDbModels.Match" Width="1.5" PointX="0.75" PointY="9.625" />
         <EntityTypeShape EntityType="SportsDbModels.Player" Width="1.5" PointX="0.75" PointY="3.875" />
-        <EntityTypeShape EntityType="SportsDbModels.SportAsset" Width="1.5" PointX="0.75" PointY="17.5" />
+        <EntityTypeShape EntityType="SportsDbModels.SportAsset" Width="1.5" PointX="3.875" PointY="13.25" />
         <EntityTypeShape EntityType="SportsDbModels.Squad" Width="1.5" PointX="3.75" PointY="0.75" />
         <EntityTypeShape EntityType="SportsDbModels.SquadMember" Width="1.5" PointX="6" PointY="4.75" />
         <EntityTypeShape EntityType="SportsDbModels.sysdiagram" Width="1.5" PointX="8.75" PointY="5.5" />

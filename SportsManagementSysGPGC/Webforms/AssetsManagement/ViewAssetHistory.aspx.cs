@@ -42,8 +42,7 @@ namespace SportsManagementSysGPGC.Webforms.AssetsManagement
             }
             catch
             {
-                error_msg.Visible = true;
-                error_msg.Text = "Some problem occured";
+                showAlert(Constants.css_error, "Some problem occured");
             }
         }
 
@@ -53,27 +52,46 @@ namespace SportsManagementSysGPGC.Webforms.AssetsManagement
 
             int id = int.Parse(assid);
 
+
             populateHistoryRepeater(id);
         }
 
         // it gets the id of Asset not of AssetAssignment
         private void populateHistoryRepeater(int id)
         {
-            var db = new SportsDb();
+            alertBox.Visible = false;
 
-            var assetAssignments = db.AssetAssignments.Where(
-                       ass => ass.AssetId == id).ToList();
+            try
+            {
+                var db = new SportsDb();
 
-            AssetHistoryRepeater.DataSource = assetAssignments;
-            AssetHistoryRepeater.DataBind();
+                var assetAssignments = db.AssetAssignments.Where(
+                           ass => ass.AssetId == id).ToList();
+
+                AssetHistoryRepeater.DataSource = assetAssignments;
+                AssetHistoryRepeater.DataBind();
 
 
-            // setting the label
-            var spAsset = assetAssignments.FirstOrDefault().SportAsset;
+                // setting the label
+                var spAsset = assetAssignments.FirstOrDefault().SportAsset;
 
-            assetTitleLabel.Text = spAsset.Name + " [ brand: " + spAsset.Brand + " ] [ code: " +
-                                       spAsset.Code + " ] ";
+                assetTitleLabel.Text = spAsset.Name + " [ brand: " + spAsset.Brand + " ] [ code: " +
+                                           spAsset.Code + " ] ";
+            }
+            catch (Exception er)
+            {
+                showAlert(Constants.css_error, er.Message);
+            }
+            
+        }
 
+        private void showAlert(string css, string msg)
+        {
+            alertBox.Visible = true;
+
+            alertBox.CssClass = css;
+
+            status_msg.Text = msg;
         }
     }
 }

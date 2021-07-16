@@ -1,4 +1,5 @@
 ﻿using SportsManagementSysGPGC.Database;
+using SportsManagementSysGPGC.utils;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -39,8 +40,7 @@ namespace SportsManagementSysGPGC.Webforms.AssetsManagement
             }
             catch
             {
-                error_msg.Visible = true;
-                error_msg.Text = "Some problem occured";
+                showAlert(Constants.css_error, "Some problem occured. Goto Manage Assets and Click on Return.");
             }
 
         }
@@ -59,9 +59,24 @@ namespace SportsManagementSysGPGC.Webforms.AssetsManagement
 
             assetAssignment.SportAsset.IsAvailable = true;
 
-            db.SaveChanges();
+            try
+            {
+                db.SaveChanges();
+                Response.Redirect("~/Webforms/AssetsManagement/ManageAssets.aspx");
+            }
+            catch (Exception er)
+            {
+                showAlert(Constants.css_error, er.Message);
+            }
+        }
 
-            Response.Redirect("~/Webforms/AssetsManagement/ManageAssets.aspx");
+        private void showAlert(string css, string msg)
+        {
+            alertBox.Visible = true;
+
+            alertBox.CssClass = css;
+
+            status_msg.Text = msg;
         }
     }
 }

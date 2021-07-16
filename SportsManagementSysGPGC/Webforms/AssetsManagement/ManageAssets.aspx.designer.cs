@@ -22,13 +22,22 @@ namespace SportsManagementSysGPGC.Webforms.AssetsManagement {
         protected global::System.Web.UI.WebControls.Label formTitle;
         
         /// <summary>
-        /// msgLabel control.
+        /// alertBox control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Label msgLabel;
+        protected global::System.Web.UI.WebControls.Panel alertBox;
+        
+        /// <summary>
+        /// status_msg control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label status_msg;
         
         /// <summary>
         /// assetName control.

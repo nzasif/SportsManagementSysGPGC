@@ -16,11 +16,14 @@
             </div>
 
             <div class="card-body">
-                <div class="form-group">
-                    <asp:Label ID="msgLabel" Visible="false" runat="server" />
-                </div>
+                <asp:Panel ID="alertBox" runat="server" role="alert" Visible="false">
+                    <asp:Label ID="status_msg" runat="server" />
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </asp:Panel>
                 <div class="row">
-                    <div class="col-4">
+                    <div class="col-md-4">
                         <div class="form-group">
                             <label for="">Name/Title: </label>
                             <asp:TextBox ID="assetName" class="form-control" placeholder="Enter Name..." runat="server" />
@@ -28,13 +31,13 @@
                             <asp:TextBox ID="assetIdTextBox" Visible="false" runat="server" />
                         </div>
                     </div>
-                    <div class="col-4">
+                    <div class="col-md-4">
                         <div class="form-group">
                             <label for="">Asset brand: </label>
                             <asp:TextBox ID="assetBrand" class="form-control" placeholder="Enter brand..." runat="server" />
                         </div>
                     </div>
-                    <div class="col-4">
+                    <div class="col-md-4">
                         <div class="form-group">
                             <label for="">Code</label>
                             <asp:TextBox ID="assetCode" CssClass="form-control" runat="server"
@@ -45,7 +48,7 @@
                 </div>
                 <!-- sencond row -->
                 <div class="row">
-                    <div class="form-group col-4">
+                    <div class="form-group col-md-4">
                         <label>Unit Price: </label>
                         <div class="input-group">
                             <asp:TextBox ID="unitPri" CssClass="form-control" runat="server" TextMode="Number" />
@@ -53,7 +56,7 @@
                         <!-- /.input group -->
                     </div>
                     <!-- Date dd/mm/yyyy -->
-                    <div class="form-group col-4">
+                    <div class="form-group col-md-4">
                         <label>Purchase date: </label>
                         <div class="input-group">
                             <div class="input-group-prepend">
@@ -63,7 +66,7 @@
                                 data-inputmask-inputformat="dd/mm/yyyy" data-mask="" runat="server" />
                         </div>
                     </div>
-                    <div class="col-4">
+                    <div class="col-md-4">
                         <div class="form-group">
                             <label for="">Status: </label>
                             <asp:TextBox ID="status" class="form-control"
@@ -73,15 +76,15 @@
                 </div>
                 <!-- third row -->
                 <div class="row">
-                    <div class="form-group col-4">
+                    <div class="form-group col-md-4">
                         <label>Category: </label>
                         <div>
-                            <asp:DropDownList ID="typesList1" runat="server" CssClass="form-control" />
+                            <asp:DropDownList ID="typesList1" runat="server" CssClass="form-control form-control select2" />
                         </div>
                     </div>
-                    <div class="col-4 form-group">
+                    <div class="col-md-4 offset-1 form-group">
                         <label></label>
-                        <div class="input-group">
+                        <div class="input-group m-2">
                             <asp:Button runat="server" Text="Add Asset" OnClick="AddOrUpdateAsset" ID="addBtn"
                                 CssClass="btn btn-primary" />
                         </div>
@@ -96,8 +99,7 @@
         <div class="card">
             <div class="card-header">
                 <div class="row">
-                    <h2 class="card-title col-4">
-                        Assets
+                    <h2 class="card-title col-md-4">Assets
                     </h2>
                 </div>
                 <div class="card-tools">
@@ -140,8 +142,7 @@
                                     <td>
                                         <span class='badge p-2 m-1 <%#: (Item.IsAvailable == true) ? "bg-success" : "bg-danger" %>'>
                                             <%#: (Item.IsAvailable == true) ? "Yes" : "No" %>
-                                        </span>
-                                        <br />
+                                        </span> &nbsp;
                                         <asp:HyperLink runat="server" Visible="<%# !(Item.IsAvailable) %>"
                                             NavigateUrl='<%#: "~/Webforms/AssetsManagement/ReturnAsset.aspx?id=" + Item.AssetId %>'
                                             Text="Return Asset" CssClass="btn btn-outline-info" />
@@ -150,7 +151,7 @@
                                         <asp:HyperLink runat="server"
                                             NavigateUrl='<%#: "~/Webforms/AssetsManagement/ViewAssetHistory.aspx?id=" + Item.AssetId %>'
                                             Text="View history" CssClass="btn btn-outline-info" />
-                                        &nbsp;&nbsp;&nbsp;
+                                        &nbsp;
                                         <asp:Button runat="server" Text="Edit" CssClass="btn btn-outline-info"
                                             OnClick="PrepareForEdit" CommandArgument='<%#: Item.AssetId %>' />
                                         &nbsp;&nbsp;&nbsp;&nbsp;
@@ -178,6 +179,13 @@
             //Money Euro
             $('[data-mask]').inputmask();
 
+            //Initialize Select2 Elements
+            $('.select2').select2();
+
+            //Initialize Select2 Elements
+            $('.select2bs4').select2({
+                theme: 'bootstrap4'
+            });
         });
     </script>
 </asp:Content>

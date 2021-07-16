@@ -171,6 +171,7 @@
     <Content Include="Account\ResetPasswordConfirmation.aspx" />
     <Content Include="Account\TwoFactorAuthenticationSignIn.aspx" />
     <Content Include="Account\VerifyPhoneNumber.aspx" />
+    <Content Include="Database\sportsDb.sql" />
     <Content Include="Notes.txt" />
     <Content Include="Webforms\AssetsManagement\AssignAsset.aspx" />
     <Content Include="Webforms\AssetsManagement\ManageAssets.aspx" />
