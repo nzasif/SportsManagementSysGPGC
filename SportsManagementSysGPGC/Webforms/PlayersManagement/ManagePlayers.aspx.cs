@@ -14,9 +14,6 @@ namespace SportsManagementSysGPGC.Webforms.PlayersManagement
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-            error_msg.Visible = false;
-            success_msg.Visible = false;
-
             if (Page.IsPostBack)
             {
                 return;
@@ -34,12 +31,14 @@ namespace SportsManagementSysGPGC.Webforms.PlayersManagement
         // find squad members
         protected void FindTeam(Object sender, EventArgs e)
         {
+            alertBox.Visible = false;
+
             // take the selected squad from dropdown
             string teamName = teamList2.SelectedValue;
             
             if (string.IsNullOrEmpty(teamName))
             {
-                // not found
+                showAlert(Constants.css_error, "Not found.");
                 return;
             }
 
@@ -50,6 +49,8 @@ namespace SportsManagementSysGPGC.Webforms.PlayersManagement
         // or add SquadMember
         protected void AddPlayer(Object sender, EventArgs e)
         {
+            alertBox.Visible = false;
+
             string teamName = teamList1.SelectedValue;
             string pname = playerName.Text;
             string fname = fatherName.Text;
@@ -62,8 +63,7 @@ namespace SportsManagementSysGPGC.Webforms.PlayersManagement
                  || string.IsNullOrEmpty(cont) || string.IsNullOrEmpty(dob) || string.IsNullOrEmpty(position)
                   || string.IsNullOrEmpty(pClass) || string.IsNullOrEmpty(pClass))
             {
-                error_msg.Text = "All fields are required.";
-                error_msg.Visible = true;
+                showAlert(Constants.css_error, "All fields are required.");
                 return;
             }
 
@@ -73,15 +73,29 @@ namespace SportsManagementSysGPGC.Webforms.PlayersManagement
             {
                 //fileName = Path.GetFileName(playerImg.PostedFile.FileName);
 
+                string ext = Path.GetExtension(playerImg.FileName);
+
+                if (!Constants.extentions.Contains(ext))
+                {
+                    showAlert(Constants.css_error, "Only png and jpg/jpeg image types are allowed.");
+                    return;
+                }
+
                 fileName = "~/Content/imgs/" + Guid.NewGuid().ToString() + playerImg.FileName;
-
                 playerImg.SaveAs(Server.MapPath( fileName ));
-
-                FileUpLoadValidator.Visible = false;
             }
 
             var db = new SportsDb();
             DateTime d = Helper.parseDate(dob);
+
+            int totalDays = (DateTime.Now.Date - d.Date).Days;
+            int ageYears = (int)totalDays / 365;
+
+            if (d == new DateTime(1, 1, 1) || ageYears < 15)
+            {
+                showAlert(Constants.css_error, "Date is not valid or age is less than 15 years.");
+                return;
+            }
 
             db.Players.Add(new Player
             {
@@ -101,11 +115,12 @@ namespace SportsManagementSysGPGC.Webforms.PlayersManagement
             try
             {
                 db.SaveChanges();
+                showAlert(Constants.css_success, "Player Added successfully.");
+                clearInputs();
 
             } catch(Exception er)
             {
-                error_msg.Visible = true;
-                error_msg.Text = er.Message;
+                showAlert(Constants.css_error, er.Message);
             }
 
             populateRepeater();
@@ -125,7 +140,26 @@ namespace SportsManagementSysGPGC.Webforms.PlayersManagement
             }
 
             PlayersRepeater.DataBind();
+        }
 
+        private void clearInputs()
+        {
+            playerName.Text = "";
+            fatherName.Text = "";
+            dobTextBox.Text = "";
+            pclass.Text = "";
+            teamList1.ClearSelection();
+            contact.Text = "";
+            pPosition.Text = "";
+        }
+
+        private void showAlert(string css, string msg)
+        {
+            alertBox.Visible = true;
+
+            alertBox.CssClass = css;
+
+            status_msg.Text = msg;
         }
     }
 }

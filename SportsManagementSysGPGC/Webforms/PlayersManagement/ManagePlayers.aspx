@@ -1,4 +1,4 @@
-﻿<%@ Page MasterPageFile="~/Site.Master" Language="C#" AutoEventWireup="true" CodeBehind="ManagePlayers.aspx.cs"
+﻿<%@ Page Title="Manage Players" MasterPageFile="~/Site.Master" Language="C#" AutoEventWireup="true" CodeBehind="ManagePlayers.aspx.cs"
     Inherits="SportsManagementSysGPGC.Webforms.PlayersManagement.ManagePlayers" %>
 
 <asp:Content ContentPlaceHolderID="MainContent" runat="server">
@@ -11,10 +11,12 @@
             </div>
 
             <div class="card-body">
-                <div class="form-group">
-                    <asp:Label ID="success_msg" runat="server" class="alert alert-success" />
-                    <asp:Label ID="error_msg" runat="server" class="alert alert-danger" />
-                </div>
+                <asp:Panel ID="alertBox" runat="server" role="alert" Visible="false">
+                    <asp:Label ID="status_msg" runat="server" />
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </asp:Panel>
                 <div class="row">
                     <div class="col-4">
                         <div class="form-group">
@@ -78,9 +80,10 @@
                     </div>
 
                     <div class="form-group col-6">
-                        <label>Image:</label>
-                        <div class="input-group">
-                            <asp:FileUpload ID="playerImg" runat="server" />
+                        <label> Profile Picture </label>
+                        <div class="custom-file">
+                            <asp:FileUpload ID="playerImg" runat="server" CssClass="custom-file-input" />
+                            <label class="custom-file-label" for="playerImg">Choose Image</label>
                         </div>
                     </div>
 
@@ -91,15 +94,6 @@
                                 CssClass="btn btn-primary" />
                         </div>
                     </div>
-
-                    <div class="form-group">
-                        <asp:RegularExpressionValidator
-                            ID="FileUpLoadValidator" runat="server"
-                            ErrorMessage="Upload Jpeg, PNG, and Gifs only."
-                            ValidationExpression="^(([a-zA-Z]:)|(\\{2}\w+)\$?)(\\(\w[\w].*))(.png|.PNG|.jpg|.JPG|.gif|.GIF)$"
-                            ControlToValidate="playerImg">  
-                        </asp:RegularExpressionValidator>
-                    </div>
                 </div>
 
             </div>
@@ -109,14 +103,13 @@
         <div class="card">
             <div class="card-header">
                 <div class="row">
-                    <h3 class="card-title col-4">
-                        Players
+                    <h3 class="card-title col-4">Players
                     </h3>
                 </div>
                 <div class="card-tools">
                     Select Team:
-                        <asp:DropDownList ID="teamList2" runat="server" />
-                        <asp:Button runat="server" Text="Find" OnClick="FindTeam" /> 
+                        <asp:DropDownList ID="teamList2" runat="server" Style="padding: 5px 15px" />
+                    <asp:Button runat="server" Text="Find" OnClick="FindTeam" />
                     <button type="button" class="btn btn-tool" data-card-widget="collapse" title="Collapse">
                         <i class="fas fa-minus"></i>
                     </button>
@@ -130,8 +123,8 @@
                                 <!-- Add the bg color to the header using any of the bg-* classes -->
                                 <div class="widget-user-header bg-warning">
                                     <div class="widget-user-image">
-                                        <asp:Image runat="server" ImageUrl='<%#: Item.ImgUrl %>' 
-                                            class="img-circle elevation-2" alt="User Avatar" />                                    
+                                        <asp:Image runat="server" ImageUrl='<%#: Item.ImgUrl %>'
+                                            class="img-circle elevation-2" alt="User Avatar" />
                                     </div>
                                     <!-- /.widget-user-image -->
                                     <h3 class="widget-user-username"><%#: Item.FullName %></h3>
@@ -140,35 +133,36 @@
                                 <div class="card-footer p-0">
                                     <ul class="nav flex-column">
                                         <li class="nav-item">
-                                            <a href="#" class="nav-link">
-                                                Class 
+                                            <a href="#" class="nav-link">Class 
                                                 <span class="float-right badge bg-primary"><%#: Item.Class %></span>
                                             </a>
                                         </li>
                                         <li class="nav-item">
-                                            <a href="#" class="nav-link">
-                                                Contact 
+                                            <a href="#" class="nav-link">Contact 
                                                 <span class="float-right badge bg-info"><%#: Item.Contact %></span>
                                             </a>
                                         </li>
                                         <li class="nav-item">
-                                            <a href="#" class="nav-link">
-                                                Team  
+                                            <a href="#" class="nav-link">Team  
                                                 <span class="float-right badge bg-danger"><%#: Item.TeamName %></span>
                                             </a>
                                         </li>
                                         <li class="nav-item">
-                                            <a href="#" class="nav-link">
-                                                Position  
+                                            <a href="#" class="nav-link">Position  
                                                 <span class="float-right badge bg-success"><%#: Item.Position %></span>
+                                            </a>
+                                        </li>
+                                        <li class="nav-item">
+                                            <a href="#" class="nav-link">Total Matches Played  
+                                                <span class="float-right badge bg-cyan"><%#: Item.SquadMembers.Count(p => p.PlayerId == Item.PlayerId) %></span>
                                             </a>
                                         </li>
                                         <li>
                                             <asp:HyperLink
-                                                    NavigateUrl='<%#: "~/Webforms/PlayersManagement/UpdatePlayers.aspx?id=" + Item.PlayerId %>'
-                                                    runat="server" CssClass="btn btn-success">
+                                                NavigateUrl='<%#: "~/Webforms/PlayersManagement/UpdatePlayers.aspx?id=" + Item.PlayerId %>'
+                                                runat="server" CssClass="btn btn-success">
                                                     Update
-                                                </asp:HyperLink>
+                                            </asp:HyperLink>
                                         </li>
                                     </ul>
                                 </div>
@@ -192,6 +186,9 @@
             //Money Euro
             $('[data-mask]').inputmask();
 
+            $(function () {
+                bsCustomFileInput.init();
+            });
         });
     </script>
 </asp:Content>

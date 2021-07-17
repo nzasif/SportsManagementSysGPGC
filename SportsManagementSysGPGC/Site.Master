@@ -76,7 +76,7 @@
                     <asp:ScriptReference Path="~/Content/plugins/jquery-ui/jquery-ui.min.js"></asp:ScriptReference>
                     <asp:ScriptReference Path="~/Content/plugins/overlayScrollbars/js/OverlayScrollbars.min.js"></asp:ScriptReference>
                     <asp:ScriptReference Path="~/Content/plugins/pace-progress/pace.min.js"></asp:ScriptReference>
-
+                    <asp:ScriptReference Path="Content/plugins/bs-custom-file-input/bs-custom-file-input.min.js"></asp:ScriptReference>
                     <asp:ScriptReference Path="~/Content/dist/js/adminlte.min.js"></asp:ScriptReference>
                 </Scripts>
             </asp:ScriptManager>

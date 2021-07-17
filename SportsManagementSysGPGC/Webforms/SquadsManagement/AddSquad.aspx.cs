@@ -7,15 +7,12 @@ using System.Web.UI;
 using System.Web.UI.WebControls;
 using SportsManagementSysGPGC.utils;
 
-namespace SportsManagementSysGPGC
+namespace SportsManagementSysGPGC.SquadsManagement
 {
     public partial class AddSquad : System.Web.UI.Page
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-            success_msg.Visible = false;
-            error_msg.Visible = false;
-
             if(!Page.IsPostBack)
             {
                 var db = new SportsDb();
@@ -39,9 +36,7 @@ namespace SportsManagementSysGPGC
 
             if (string.IsNullOrEmpty(title) || string.IsNullOrEmpty(eventId))
             {
-                error_msg.Visible = true;
-                error_msg.Text = "All fields are required";
-
+                showAlert(Constants.css_error, "All fields are required");
                 return;
             }
 
@@ -53,12 +48,23 @@ namespace SportsManagementSysGPGC
                 EventId = evId
             });
 
-            db.SaveChanges();
+            try
+            {
+                db.SaveChanges();
+                showAlert(Constants.css_success, "Squad added successfully.");
+                squadName.Text = "Enter Name...";
+            }
+            catch (Exception er)
+            {
+                showAlert(Constants.css_error, "Failed to add squad try again with a different name " + er.Message);
+            }
+        }
 
-            success_msg.Visible = true;
-            success_msg.Text = "Inserted successfully";
-
-            squadName.Text = "Enter Name...";
+        private void showAlert(string css, string msg)
+        {
+            alertBox.Visible = true;
+            alertBox.CssClass = css;
+            status_msg.Text = msg;
         }
     }
 }

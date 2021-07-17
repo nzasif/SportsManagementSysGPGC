@@ -1,5 +1,10 @@
 ﻿<%@ Page Title="Update Squad" Language="C#" AutoEventWireup="true" CodeBehind="UpdateSquad.aspx.cs" Inherits="SportsManagementSysGPGC.UpdateSquad" MasterPageFile="~/Site.Master" %>
 
+<asp:Content ContentPlaceHolderID="customLinkPlaceHolder1" runat="server">
+    <asp:HyperLink runat="server" NavigateUrl="~/Webforms/SquadsManagement/ManageSquad.aspx"
+        Text="Manage Squad" />
+</asp:Content>
+
 <asp:Content ContentPlaceHolderID="MainContent" runat="server">
     <section class="content">
         <div class="container-fluid">
@@ -14,10 +19,12 @@
                         <!-- /.card-header -->
                         <!-- form start -->
                         <div class="card-body">
-                            <div class="form-group">
-                                <asp:Label ID="success_msg" runat="server" class="alert alert-success" />
-                                <asp:Label ID="error_msg" runat="server" class="alert alert-danger" />
-                            </div>
+                            <asp:Panel ID="alertBox" runat="server" role="alert" Visible="false">
+                                <asp:Label ID="status_msg" runat="server" />
+                                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                    <span aria-hidden="true">&times;</span>
+                                </button>
+                            </asp:Panel>
                             <div class="form-group">
                                 <label for="">Title of the Squad</label>
                                 <asp:TextBox ID="squadName" class="form-control" placeholder="Enter Title..." runat="server" />

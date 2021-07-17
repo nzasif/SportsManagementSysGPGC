@@ -1,20 +1,28 @@
-﻿<%@ Page MasterPageFile="~/Site.Master" Language="C#" AutoEventWireup="true"
+﻿<%@ Page Title="Update Player" MasterPageFile="~/Site.Master" Language="C#" AutoEventWireup="true"
     CodeBehind="UpdatePlayers.aspx.cs" Inherits="SportsManagementSysGPGC.Webforms.PlayersManagement.UpdatePlayers" %>
+
+<asp:Content ContentPlaceHolderID="customLinkPlaceHolder1" runat="server">
+    <asp:HyperLink runat="server" NavigateUrl="~/Webforms/PlayersManagement/ManagePlayers.aspx"
+        Text="Manage Players" />
+</asp:Content>
 
 <asp:Content ContentPlaceHolderID="MainContent" runat="server">
     <section class="content">
 
         <div class="card">
             <div class="card-header">
-                <h3 class="card-title col-4">Update New Player
+                <h3 class="card-title col-4">
+                    Update Player
                 </h3>
             </div>
 
             <div class="card-body">
-                <div class="form-group">
-                    <asp:Label ID="success_msg" runat="server" class="alert alert-success" />
-                    <asp:Label ID="error_msg" runat="server" class="alert alert-danger" />
-                </div>
+                <asp:Panel ID="alertBox" runat="server" role="alert" Visible="false">
+                    <asp:Label ID="status_msg" runat="server" />
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </asp:Panel>
                 <div class="row">
                     <div class="col-4">
                         <div class="form-group">
@@ -76,19 +84,12 @@
                         </div>
                     </div>
 
-                    <div class="form-group col-4">
-                        <label>Image:</label>
-                        <div class="input-group">
-                            <asp:FileUpload ID="playerImg" runat="server" />
+                    <div class="form-group col-6">
+                        <label>Profile Picture </label>
+                        <div class="custom-file">
+                            <asp:FileUpload ID="playerImg" runat="server" CssClass="custom-file-input" />
+                            <label class="custom-file-label" for="playerImg">Choose Image</label>
                         </div>
-                    </div>
-                    <div class="form-group">
-                        <asp:RegularExpressionValidator
-                            ID="FileUpLoadValidator" runat="server"
-                            ErrorMessage="Upload Jpeg, PNG, and Gifs only."
-                            ValidationExpression="^(([a-zA-Z]:)|(\\{2}\w+)\$?)(\\(\w[\w].*))(.png|.PNG|.jpg|.JPG|.gif|.GIF)$"
-                            ControlToValidate="playerImg">  
-                        </asp:RegularExpressionValidator>
                     </div>
 
                     <div class="col-4">
@@ -127,6 +128,9 @@
             //Money Euro
             $('[data-mask]').inputmask();
 
+            $(function () {
+                bsCustomFileInput.init();
+            });
         });
     </script>
 </asp:Content>

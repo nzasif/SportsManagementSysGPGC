@@ -18,9 +18,6 @@ namespace SportsManagementSysGPGC
                 return;
             }
 
-            error_msg.Visible = false;
-            success_msg.Visible = false;
-
             var db = new SportsDb();
 
             var sqList = db.Squads.ToList();
@@ -49,43 +46,21 @@ namespace SportsManagementSysGPGC
             if (sqList.Count != 0)
             {
                 squadId = sqList[0].SquadId;
-            }
-
-            try
-            {
-                var valueCollection = Request.QueryString;
-
-                if (valueCollection.Count > 0)
-                {
-                    int id = int.Parse(valueCollection["mId"]);
-
-                    SquadMember squadMember = db.SquadMembers.Where(sm => sm.SquadMemberId == id).FirstOrDefault();
-
-                    if (squadMember != null)
-                    {
-                        db.SquadMembers.Remove(squadMember);
-                        db.SaveChanges();
-                    }
-
-                    // repopulate repeater
-                    populateMembersRepeater(squadId);
-                }
-            }
-            catch (Exception)
-            {
-
+                populateMembersRepeater(squadId);
             }
         }
 
         // find squad members
         protected void FindSquad(Object sender, EventArgs e)
         {
+            alertBox.Visible = false;
+
             // take the selected squad from dropdown
             string sqId = squadList.SelectedValue;
 
             if (string.IsNullOrEmpty(sqId))
             {
-                // not found
+                showAlert(Constants.css_error, "Could not found, try again.");
                 return;
             }
 
@@ -99,13 +74,14 @@ namespace SportsManagementSysGPGC
         // or add SquadMember
         protected void AddPlayer(Object sender, EventArgs e)
         {
+            alertBox.Visible = false;
+
             string pId = playerList.SelectedValue;
             string sqId = squadList.SelectedValue;
 
             if (string.IsNullOrEmpty(sqId) || string.IsNullOrEmpty(pId))
             {
-                error_msg.Visible = true;
-                error_msg.Text = "Data is not valid";
+                showAlert(Constants.css_error, "Data is not valid");
                 return;
             }
 
@@ -120,9 +96,39 @@ namespace SportsManagementSysGPGC
                 PlayerId = playerId
             });
 
-            db.SaveChanges();
+            try
+            {
+                db.SaveChanges();
+            }
+            catch (Exception er)
+            {
+                showAlert(Constants.css_error, "Failed to add to squad.. player may already exist.");
+            }
 
             populateMembersRepeater(squadId);
+        }
+
+        protected void RemoveFromSquad(object sender, EventArgs e)
+        {
+            alertBox.Visible = false;
+
+            string sId = (sender as Button).CommandArgument;
+            int id = int.Parse(sId);
+
+            var db = new SportsDb();
+            var sm = db.SquadMembers.Where(smm => smm.SquadMemberId == id).FirstOrDefault();
+
+            try
+            {
+                db.SquadMembers.Remove(sm);
+                db.SaveChanges();
+            }
+            catch (Exception er)
+            {
+                showAlert(Constants.css_error, "Failed to delete");
+            }
+
+            populateMembersRepeater(sm.SquadId);
         }
 
         private void populateMembersRepeater(int sqdId)
@@ -145,6 +151,13 @@ namespace SportsManagementSysGPGC
 
             // set squad update link
             squadUpdateLink.NavigateUrl = "~/Webforms/SquadsManagement/UpdateSquad.aspx?id=" + sqdId;
+        }
+
+        private void showAlert(string css, string msg)
+        {
+            alertBox.Visible = true;
+            alertBox.CssClass = css;
+            status_msg.Text = msg;
         }
     }
 }

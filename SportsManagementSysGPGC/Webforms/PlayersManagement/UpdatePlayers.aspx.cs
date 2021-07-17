@@ -14,10 +14,7 @@ namespace SportsManagementSysGPGC.Webforms.PlayersManagement
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-            error_msg.Visible = false;
-            success_msg.Visible = false;
-
-            if (Page.IsPostBack)
+           if (Page.IsPostBack)
             {
                 return;
             }
@@ -50,12 +47,14 @@ namespace SportsManagementSysGPGC.Webforms.PlayersManagement
             }
             catch (Exception)
             {
-
+                Response.Redirect("~/Webforms/PlayersManagement/ManagePlayers.aspx");
             }
         }
 
         protected void EditPlayer(Object sender, EventArgs e)
         {
+            alertBox.Visible = false;
+
             string teamName = teamList1.SelectedValue;
             string pname = playerName.Text;
             string fname = fatherName.Text;
@@ -68,13 +67,21 @@ namespace SportsManagementSysGPGC.Webforms.PlayersManagement
                  || string.IsNullOrEmpty(cont) || string.IsNullOrEmpty(dob) || string.IsNullOrEmpty(position)
                   || string.IsNullOrEmpty(pClass) || string.IsNullOrEmpty(pClass))
             {
-                error_msg.Text = "All fields are required.";
-                error_msg.Visible = true;
+                showAlert(Constants.css_error, "All fields are required.");
                 return;
             }
 
             var db = new SportsDb();
             DateTime d = Helper.parseDate(dob);
+
+            int totalDays = (DateTime.Now.Date - d.Date).Days;
+            int ageYears = (int) totalDays / 365;
+
+            if (d == new DateTime(1,1,1) || ageYears < 15)
+            {
+                showAlert(Constants.css_error, "Date is not valid or age is less than 15 years.");
+                return;
+            }
 
             int id = int.Parse(playerIdLabel.Text);
 
@@ -94,11 +101,17 @@ namespace SportsManagementSysGPGC.Webforms.PlayersManagement
             {
                 //fileName = Path.GetFileName(playerImg.PostedFile.FileName);
 
+                string ext = Path.GetExtension(playerImg.FileName);
+
+                if (!Constants.extentions.Contains(ext))
+                {
+                    showAlert(Constants.css_error, "Only png and jpg/jpeg image types are allowed." + ext + playerImg.FileName);
+                    return;
+                }
+
                 fileName = "~/Content/imgs/" + Guid.NewGuid().ToString() + playerImg.FileName;
 
                 playerImg.SaveAs(Server.MapPath(fileName ));
-
-                FileUpLoadValidator.Visible = false;
 
                 player.ImgUrl = fileName;
             }
@@ -111,8 +124,7 @@ namespace SportsManagementSysGPGC.Webforms.PlayersManagement
 
             } catch(Exception er)
             {
-                error_msg.Visible = true;
-                error_msg.Text = er.Message;
+                showAlert(Constants.css_error, er.Message);
             }
 
         }
@@ -128,11 +140,25 @@ namespace SportsManagementSysGPGC.Webforms.PlayersManagement
             player.IsRemoved = true;
             player.LeavingDate = DateTime.Now.Date;
 
-            db.SaveChanges();
+            try
+            {
+                db.SaveChanges();
+                Response.Redirect("~/Webforms/PlayersManagement/ManagePlayers.aspx");
 
-            Response.Redirect("~/Webforms/PlayersManagement/ManagePlayers.aspx");
-
+            }
+            catch (Exception er)
+            {
+                showAlert(Constants.css_error, er.Message);
+            }
         }
 
+        private void showAlert(string css, string msg)
+        {
+            alertBox.Visible = true;
+
+            alertBox.CssClass = css;
+
+            status_msg.Text = msg;
+        }
     }
 }

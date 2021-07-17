@@ -1,14 +1,21 @@
-﻿<%@ Page MasterPageFile="~/Site.Master" Language="C#" AutoEventWireup="true" CodeBehind="ManageSquad.aspx.cs" Inherits="SportsManagementSysGPGC.ManageSquad" %>
+﻿<%@ Page Title="Manage Squad" MasterPageFile="~/Site.Master" Language="C#" AutoEventWireup="true" CodeBehind="ManageSquad.aspx.cs" Inherits="SportsManagementSysGPGC.ManageSquad" %>
+
+<asp:Content ContentPlaceHolderID="customLinkPlaceHolder1" runat="server">
+    <asp:HyperLink runat="server" NavigateUrl="~/Webforms/SquadsManagement/AddSquad.aspx"
+        Text="Add Squad" />
+</asp:Content>
 
 <asp:Content ContentPlaceHolderID="MainContent" runat="server">
     <section class="content">
 
         <!-- Default box -->
         <div class="card">
-            <div class="form-group">
-                <asp:Label ID="success_msg" runat="server" class="alert alert-success" />
-                <asp:Label ID="error_msg" runat="server" class="alert alert-danger" />
-            </div>
+            <asp:Panel ID="alertBox" runat="server" role="alert" Visible="false">
+                <asp:Label ID="status_msg" runat="server" />
+                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </asp:Panel>
             <div class="card-header">
                 <div class="row">
                     <h3 class="card-title col-4">
@@ -23,78 +30,61 @@
                         <label>Select Squad:</label>
                         <asp:DropDownList ID="squadList" runat="server" />
                         <asp:Button runat="server" Text="Find" OnClick="FindSquad" />
-                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                        &nbsp;&nbsp;&nbsp;
                     <%--Navigation property will be set from code.--%>
-                        <asp:HyperLink runat="server" ID="squadUpdateLink" CssClass="btn btn-secondary">Update</asp:HyperLink>
-                        <button type="button" class="btn btn-tool" data-card-widget="collapse" title="Collapse">
-                            <i class="fas fa-minus"></i>
-                        </button>
+                        <asp:HyperLink runat="server" ID="squadUpdateLink" 
+                            CssClass="btn btn-outline-success">Update squad</asp:HyperLink>
                     </div>
                 </div>
 
             </div>
+        </div>
+        <div class="card">
             <div class="card-body">
                 <div class="card-header">
                     <h4>Add Player to Squad</h4>
                     <div class="form-inline">
                         <label>Select Player: &nbsp;</label>
-                        <asp:DropDownList ID="playerList" runat="server" CssClass="form-control"/> &nbsp;
-                        <asp:Button runat="server" Text="Add" OnClick="AddPlayer" CssClass="btn btn-dark"/>
+                        <asp:DropDownList ID="playerList" runat="server" CssClass="form-control" />
+                        &nbsp;
+                        <asp:Button runat="server" Text="Add" OnClick="AddPlayer" CssClass="btn btn-dark" />
                     </div>
                 </div>
                 <div class="row">
-                    <asp:Repeater ID="SquadMembersRepeater" runat="server" 
-                        ItemType="SportsManagementSysGPGC.Database.SquadMember">
-                        <ItemTemplate>
-                           <div class="card-widget widget-user-2 col-4 player-card">
-                                <!-- Add the bg color to the header using any of the bg-* classes -->
-                                <div class="widget-user-header bg-warning">
-                                    <div class="widget-user-image">
-                                        <asp:Image runat="server" ImageUrl='<%#: Item.Player.ImgUrl %>' 
-                                            class="img-circle elevation-2" alt="User Avatar" />                                    
-                                    </div>
-                                    <!-- /.widget-user-image -->
-                                    <h3 class="widget-user-username"><%#: Item.Player.FullName %></h3>
-                                    <h5 class="widget-user-desc">S/O: <%#: Item.Player.FatherName %></h5>
-                                </div>
-                                <div class="card-footer p-0">
-                                    <ul class="nav flex-column">
-                                        <li class="nav-item">
-                                            <a href="#" class="nav-link">
-                                                Class 
-                                                <span class="float-right badge bg-primary"><%#: Item.Player.Class %></span>
-                                            </a>
-                                        </li>
-                                        <li class="nav-item">
-                                            <a href="#" class="nav-link">
-                                                Contact 
-                                                <span class="float-right badge bg-info"><%#: Item.Player.Contact %></span>
-                                            </a>
-                                        </li>
-                                        <li class="nav-item">
-                                            <a href="#" class="nav-link">
-                                                Team  
-                                                <span class="float-right badge bg-danger"><%#: Item.Player.TeamName %></span>
-                                            </a>
-                                        </li>
-                                        <li class="nav-item">
-                                            <a href="#" class="nav-link">
-                                                Position  
-                                                <span class="float-right badge bg-success"><%#: Item.Player.Position %></span>
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <asp:HyperLink CssClass="btn btn-danger" runat="server"
-                                                NavigateUrl='<%#: "~/Webforms/SquadsManagement/ManageSquad.aspx?mId=" + Item.SquadMemberId %>' >
-                                                    Remove
-                                                </asp:HyperLink>
-                                        </li>
-                                    </ul>
-                                </div>
-                            </div>
-                            <!-- /.widget-user -->
-                        </ItemTemplate>
-                    </asp:Repeater>
+                    <table class="table table-bordered">
+                        <tr>
+                            <th>--</th>
+                            <th>Name</th>
+                            <th>Father Name</th>
+                            <th>Class</th>
+                            <th>Contact</th>
+                            <th>Team</th>
+                            <th>Postion</th>
+                            <th></th>
+                        </tr>
+                        <asp:Repeater ID="SquadMembersRepeater" runat="server"
+                            ItemType="SportsManagementSysGPGC.Database.SquadMember">
+                            <ItemTemplate>
+                                <tr>
+                                    <td>
+                                        <div class="attachment-img">
+                                            <asp:Image runat="server" ImageUrl='<%#: Item.Player.ImgUrl %>' Width="60" Height="60" />
+                                        </div>
+                                    </td>
+                                    <td><%#: Item.Player.FullName %></td>
+                                    <td><%#: Item.Player.FatherName %></td>
+                                    <td><%#: Item.Player.Class %></td>
+                                    <td><%#: Item.Player.Contact %></td>
+                                    <td><%#: Item.Player.TeamName %></td>
+                                    <td><%#: Item.Player.Position %></td>
+                                    <td>
+                                        <asp:Button CssClass="btn btn-danger" runat="server" OnClick="RemoveFromSquad" 
+                                            CommandArgument='<%#: Item.SquadMemberId %>' />
+                                    </td>
+                                </tr>
+                            </ItemTemplate>
+                        </asp:Repeater>
+                    </table>
                 </div>
             </div>
         </div>

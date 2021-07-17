@@ -13,9 +13,6 @@ namespace SportsManagementSysGPGC
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-            success_msg.Visible = false;
-            error_msg.Visible = false;
-
             if (!Page.IsPostBack)
             {
                 var db = new SportsDb();
@@ -41,8 +38,7 @@ namespace SportsManagementSysGPGC
                 }
                 catch (Exception)
                 {
-                    error_msg.Visible = true;
-                    error_msg.Text = "There is some problem.";
+                    showAlert(Constants.css_error, "There is some problem.");
                 }
 
             }
@@ -58,8 +54,7 @@ namespace SportsManagementSysGPGC
 
             if (string.IsNullOrEmpty(title) || string.IsNullOrEmpty(eventId) || string.IsNullOrEmpty(sqdId))
             {
-                error_msg.Visible = true;
-                error_msg.Text = "All fields are required";
+                showAlert(Constants.css_error, "All fields are required");
 
                 return;
             }
@@ -71,18 +66,23 @@ namespace SportsManagementSysGPGC
             
             if (sqd == null)
             {
-                error_msg.Visible = true;
-                error_msg.Text = "Squad is not found.";
-
+                showAlert(Constants.css_error, "Not found.");
                 return;
             }
 
             sqd.Name = title;
             sqd.EventId = evId;
-            
-            db.SaveChanges();
 
-            Response.Redirect("~/Webforms/SquadsManagement/ManageSquad.aspx");
+            try
+            {
+                db.SaveChanges();
+                Response.Redirect("~/Webforms/SquadsManagement/ManageSquad.aspx");
+            }
+            catch (Exception er)
+            {
+                showAlert(Constants.css_error, "Failed to add squad try again with a different name " + er.Message);
+            }
+
         }
 
         protected void RemoveSquad(Object sender, EventArgs e)
@@ -95,9 +95,23 @@ namespace SportsManagementSysGPGC
             var sq = db.Squads.Where(s => s.SquadId == sId).FirstOrDefault();
 
             db.Squads.Remove(sq);
-            db.SaveChanges();
 
-            Response.Redirect("~/Webforms/SquadsManagement/ManageSquad.aspx");
+            try
+            {
+                db.SaveChanges();
+                Response.Redirect("~/Webforms/SquadsManagement/ManageSquad.aspx");
+            }
+            catch (Exception er)
+            {
+
+            }
+        }
+
+        private void showAlert(string css, string msg)
+        {
+            alertBox.Visible = true;
+            alertBox.CssClass = css;
+            status_msg.Text = msg;
         }
     }
 }

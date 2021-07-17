@@ -9,6 +9,16 @@ namespace SportsManagementSysGPGC.utils
     {
         public static string css_error = "alert alert-danger alert-dismissible fade show";
         public static string css_success = "alert alert-success alert-dismissible fade show";
+
+        public static string[] extentions = new string[]
+        {
+            ".jpg",
+            ".JPG",
+            ".png",
+            ".PNG",
+            ".jpeg",
+            ".JPEG"
+        };
     }
     public static class ViewModels
     {
