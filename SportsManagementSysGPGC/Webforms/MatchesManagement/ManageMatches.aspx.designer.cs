@@ -7,8 +7,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace SportsManagementSysGPGC {
-    
+namespace SportsManagementSysGPGC.Webforms.MatchesManagement {
     
     public partial class ManageMatches {
         

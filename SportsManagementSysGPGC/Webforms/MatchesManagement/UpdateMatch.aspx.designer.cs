@@ -7,7 +7,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace SportsManagementSysGPGC {
+namespace SportsManagementSysGPGC.MatchesManagement {
     
     
     public partial class UpdateMatch {
@@ -22,22 +22,22 @@ namespace SportsManagementSysGPGC {
         protected global::System.Web.UI.WebControls.Label matchIdLabel;
         
         /// <summary>
-        /// success_msg control.
+        /// alertBox control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Label success_msg;
+        protected global::System.Web.UI.WebControls.Panel alertBox;
         
         /// <summary>
-        /// error_msg control.
+        /// status_msg control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Label error_msg;
+        protected global::System.Web.UI.WebControls.Label status_msg;
         
         /// <summary>
         /// events control.

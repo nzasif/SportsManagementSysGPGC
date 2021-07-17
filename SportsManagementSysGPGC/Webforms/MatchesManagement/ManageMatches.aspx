@@ -1,4 +1,10 @@
-﻿<%@ Page MasterPageFile="~/Site.Master" Language="C#" AutoEventWireup="true" CodeBehind="ManageMatches.aspx.cs" Inherits="SportsManagementSysGPGC.ManageMatches" %>
+﻿<%@ Page Title="Manage Matches" MasterPageFile="~/Site.Master" Language="C#" AutoEventWireup="true" 
+    CodeBehind="ManageMatches.aspx.cs" Inherits="SportsManagementSysGPGC.Webforms.MatchesManagement.ManageMatches" %>
+
+<asp:Content ContentPlaceHolderID="customLinkPlaceHolder1" runat="server">
+    <asp:HyperLink runat="server" NavigateUrl="~/Webforms/EventsManagement/ManageEvents.aspx"
+        Text="Manage Events" />
+</asp:Content>
 
 <asp:Content ContentPlaceHolderID="MainContent" runat="server">
     <section class="content">

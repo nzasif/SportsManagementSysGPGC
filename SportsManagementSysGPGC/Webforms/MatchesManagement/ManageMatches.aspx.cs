@@ -8,7 +8,7 @@ using SportsManagementSysGPGC.Database;
 using SportsManagementSysGPGC.Models;
 using SportsManagementSysGPGC.utils;
 
-namespace SportsManagementSysGPGC
+namespace SportsManagementSysGPGC.Webforms.MatchesManagement
 {
     public partial class ManageMatches : System.Web.UI.Page
     {
@@ -33,18 +33,14 @@ namespace SportsManagementSysGPGC
 
             try
             {
-                if (!string.Equals(valueCollection.GetKey(0), "evId"))
-                {
-                    Response.Redirect("~/ManageEvents.aspx");
-                    return;
-                }
-
                 int evId = int.Parse(valueCollection["evId"]);
 
+                // for unplayed matches
                 var matchesList = db.Matches.Where(m1 => m1.EventId == evId && m1.Status == null).OrderBy(m => m.Date).ToList();
                 Repeater1.DataSource = matchesList;
                 Repeater1.DataBind();
 
+                // for played matches
                 Repeater2.DataSource = db.Matches.Where(m2 => m2.EventId == evId && m2.Status != null).OrderBy(m => m.Date).ToList();
                 Repeater2.DataBind();
 
@@ -62,11 +58,12 @@ namespace SportsManagementSysGPGC
             }
             catch (Exception)
             {
-                Response.Redirect("~/ManageEvents.aspx");
+                Response.Redirect("~/Webforms/EventsManagement/ManageEvents.aspx");
                 return;
             }
         }
 
+        // not played matches
         protected void FilterByDateType1(object sender, EventArgs e)
         {
             var db = new SportsDb();
@@ -95,36 +92,14 @@ namespace SportsManagementSysGPGC
             // as date is not null
             DateTime d = Helper.parseDate(date);
 
-            // if reach here then filter by both
+            // if reach here then filter  by date
             Repeater1.DataSource = db.Matches.Where(
                 m1 => m1.EventId == evIdInt && m1.Date == d && m1.Status == null).OrderBy(m => m.Date).ToList();
             Repeater1.DataBind();
 
         }
 
-        #region filterbyType1 old
-        //protected void FilterByType(object sender, EventArgs e)
-        //{
-        //    var db = new SportsDb();
-
-        //    string gameType = typeFilterList.SelectedValue;
-
-        //    if(string.IsNullOrEmpty(gameType))
-        //    {
-        //        Repeater1.DataSource = db.Matches.Where(m1 => m1.Status == null).OrderBy(m => m.Date).ToList();
-        //        Repeater1.DataBind();
-
-        //        return;
-        //    }
-
-        //    Repeater1.DataSource = db.Matches.Where(mm => mm.Type == gameType && mm.Status == null).ToList();
-
-        //    Repeater1.DataBind();
-        //}
-
-        #endregion
-
-        // Won/lost/draw
+        // Played matches
         protected void FilterByDateType2(object sender, EventArgs e)
         {
             var db = new SportsDb();

@@ -7,28 +7,28 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace SportsManagementSysGPGC {
+namespace SportsManagementSysGPGC.Webforms.MatchesManagement {
     
     
     public partial class ScheduleMatches {
         
         /// <summary>
-        /// success_msg2 control.
+        /// alertBox control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Label success_msg2;
+        protected global::System.Web.UI.WebControls.Panel alertBox;
         
         /// <summary>
-        /// error_msg2 control.
+        /// status_msg control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Label error_msg2;
+        protected global::System.Web.UI.WebControls.Label status_msg;
         
         /// <summary>
         /// events control.

@@ -7,16 +7,13 @@ using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 
-namespace SportsManagementSysGPGC
+namespace SportsManagementSysGPGC.MatchesManagement
 {
     public partial class UpdateMatch : System.Web.UI.Page
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-            success_msg.Visible = false;
-            error_msg.Visible = false;
-            
-            if(!Page.IsPostBack)
+            if (!Page.IsPostBack)
             {
                 var db = new SportsDb();
 
@@ -58,14 +55,15 @@ namespace SportsManagementSysGPGC
                 }
                 catch (Exception)
                 {
-                    error_msg.Visible = true;
-                    error_msg.Text = "There is some problem.";
+                    showAlert(Constants.css_error, "There is some problem.");
                 }
             }
         }
 
         protected void EditMatch(object sender, EventArgs e)
         {
+            status_msg.Visible = false;
+
             var db = new SportsDb();
 
             string matchType = matchTypes.SelectedValue;
@@ -79,19 +77,15 @@ namespace SportsManagementSysGPGC
                 || string.IsNullOrEmpty(mDate) || string.IsNullOrEmpty(eventId) ||
                 string.IsNullOrEmpty(mTime) || string.IsNullOrEmpty(op))
             {
-                error_msg.Visible = true;
-                error_msg.Text = "All fields are required";
-
+                showAlert(Constants.css_error, "All fields are required");
                 return;
             }
 
             DateTime matchDateParsed = Helper.parseDate(mDate);
 
-            if (matchDateParsed == DateTime.Now.Date)
+            if (matchDateParsed == new DateTime(1, 1, 1) || matchDateParsed < DateTime.Now.Date)
             {
-                error_msg.Visible = true;
-                error_msg.Text = "Date is not in valid formate";
-
+                showAlert(Constants.css_error, "Date is not valid.");
                 return;
             }
 
@@ -102,9 +96,7 @@ namespace SportsManagementSysGPGC
 
             if (match == null)
             {
-                error_msg.Visible = true;
-                error_msg.Text = "Match not found.";
-
+                showAlert(Constants.css_error, "Match not found.");
                 return;
             }
 
@@ -124,13 +116,13 @@ namespace SportsManagementSysGPGC
 
         protected void DeleteMatch(Object sender, EventArgs e)
         {
+            status_msg.Visible = false;
+
             var db = new SportsDb();
 
             if (matchIdLabel.Text == "")
             {
-                error_msg.Visible = true;
-                error_msg.Text = "Could not delete the match, Id is null";
-
+                showAlert(Constants.css_error, "Could not delete the match, Id is null");
                 return;
             }
 
@@ -140,9 +132,7 @@ namespace SportsManagementSysGPGC
 
             if (match == null)
             {
-                error_msg.Visible = true;
-                error_msg.Text = "Match not found.";
-
+                showAlert(Constants.css_error, "Match not found.");
                 return;
             }
 
@@ -150,6 +140,15 @@ namespace SportsManagementSysGPGC
             db.SaveChanges();
 
             Response.Redirect("~/Webforms/MatchesManagement/ManageMatches.aspx?evId=" + match.EventId.ToString());
+        }
+
+        private void showAlert(string css, string msg)
+        {
+            alertBox.Visible = true;
+
+            alertBox.CssClass = css;
+
+            status_msg.Text = msg;
         }
     }
 }

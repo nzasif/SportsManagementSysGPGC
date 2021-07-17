@@ -1,4 +1,9 @@
-﻿<%@ Page MasterPageFile="~/Site.Master" Language="C#" AutoEventWireup="true" CodeBehind="ManageEvents.aspx.cs" Inherits="SportsManagementSysGPGC.ManageEvents" %>
+﻿<%@ Page Title="Manage Events" MasterPageFile="~/Site.Master" Language="C#" AutoEventWireup="true" CodeBehind="ManageEvents.aspx.cs" Inherits="SportsManagementSysGPGC.ManageEvents" %>
+
+<asp:Content ContentPlaceHolderID="customLinkPlaceHolder1" runat="server">
+    <asp:HyperLink runat="server" NavigateUrl="~/Webforms/EventsManagement/AddEvent.aspx"
+        Text="Add Event" />
+</asp:Content>
 
 <asp:Content ContentPlaceHolderID="MainContent" runat="server">
     <section class="content">
@@ -19,7 +24,7 @@
                     <thead>
                         <tr style="background-color: dimgrey; color: whitesmoke">
                             <th>Event Title</th>
-                            <th class="text-center">Result</th>
+                            <th class="text-center">Summary</th>
                             <th></th>
                         </tr>
                     </thead>

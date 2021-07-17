@@ -1,4 +1,15 @@
-﻿<%@ Page Title="Update Match" Language="C#" AutoEventWireup="true" CodeBehind="~/UpdateMatch.aspx.cs" Inherits="SportsManagementSysGPGC.UpdateMatch" MasterPageFile="~/Site.Master" %>
+﻿<%@ Page Title="Update Match" Language="C#" AutoEventWireup="true"  CodeBehind="UpdateMatch.aspx.cs" 
+    Inherits="SportsManagementSysGPGC.MatchesManagement.UpdateMatch" MasterPageFile="~/Site.Master" %>
+
+<asp:Content ContentPlaceHolderID="customLinkPlaceHolder1" runat="server">
+    <asp:HyperLink runat="server" NavigateUrl="~/Webforms/EventsManagement/ManageEvents.aspx"
+        Text="Manage Events" />
+</asp:Content>
+
+<asp:Content ContentPlaceHolderID="customLinkPlaceHolder2" runat="server">
+    <asp:HyperLink runat="server" NavigateUrl="~/Webforms/MatchesManagement/ScheduleMatches.aspx"
+        Text="Schedule Match" />
+</asp:Content>
 
 <asp:Content ContentPlaceHolderID="MainContent" runat="server">
     <section class="content">
@@ -19,10 +30,12 @@
                         <!-- /.card-header -->
                         <!-- form start -->
                         <div class="card-body">
-                            <div class="form-group">
-                                <asp:Label ID="success_msg" runat="server" class="alert alert-success" />
-                                <asp:Label ID="error_msg" runat="server" class="alert alert-danger" />
-                            </div>
+                            <asp:Panel ID="alertBox" runat="server" role="alert" Visible="false">
+                                <asp:Label ID="status_msg" runat="server" />
+                                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                    <span aria-hidden="true">&times;</span>
+                                </button>
+                            </asp:Panel>
                             <div class="form-group">
                                 <label>Select Event</label>
                                 <asp:DropDownList class="form-control" runat="server" ID="events" />

@@ -37,7 +37,7 @@ namespace SportsManagementSysGPGC
 
             }
 
-            Repeater1.DataSource = db.Events.ToList();
+            Repeater1.DataSource = db.Events.OrderBy(ev => ev.StartDate).ToList();
 
             Repeater1.DataBind();
 

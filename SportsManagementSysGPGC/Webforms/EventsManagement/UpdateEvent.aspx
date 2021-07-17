@@ -1,5 +1,15 @@
 ﻿<%@ Page Title="Update Event" Language="C#" AutoEventWireup="true" CodeBehind="UpdateEvent.aspx.cs" Inherits="SportsManagementSysGPGC.UpdateEvent" MasterPageFile="~/Site.Master" %>
 
+<asp:Content ContentPlaceHolderID="customLinkPlaceHolder1" runat="server">
+    <asp:HyperLink runat="server" NavigateUrl="~/Webforms/EventsManagement/ManageEvents.aspx"
+        Text="Manage Events" />
+</asp:Content>
+
+<asp:Content ContentPlaceHolderID="customLinkPlaceHolder2" runat="server">
+    <asp:HyperLink runat="server" NavigateUrl="~/Webforms/EventsManagement/AddEvent.aspx"
+        Text="Add Event" />
+</asp:Content>
+
 <asp:Content ContentPlaceHolderID="MainContent" runat="server">
     <section class="content">
         <div class="container-fluid">
@@ -17,10 +27,12 @@
                         <!-- /.card-header -->
                         <!-- form start -->
                         <div class="card-body">
-                            <div class="form-group">
-                                <asp:Label ID="success_msg" runat="server" class="alert alert-success" />
-                                <asp:Label ID="error_msg" runat="server" class="alert alert-danger" />
-                            </div>
+                            <asp:Panel ID="alertBox" runat="server" role="alert" Visible="false">
+                                <asp:Label ID="status_msg" runat="server" />
+                                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                    <span aria-hidden="true">&times;</span>
+                                </button>
+                            </asp:Panel>
                             <div class="form-group">
                                 <label for="">Name of the Event</label>
                                 <asp:TextBox ID="eventName" class="form-control" placeholder="Enter Name..." runat="server" />
@@ -54,7 +66,7 @@
                             </div>
 
                             <div class="form-group">
-                                <label>Result</label>
+                                <label>Summary (if event is finished.)</label>
                                 <asp:TextBox TextMode="MultiLine" class="form-control"
                                     rows="3" placeholder="Enter ..."  runat="server" ID="result" />
                             </div>

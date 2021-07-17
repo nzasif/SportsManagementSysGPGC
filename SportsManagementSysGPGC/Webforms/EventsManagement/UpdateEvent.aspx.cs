@@ -13,9 +13,6 @@ namespace SportsManagementSysGPGC
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-            success_msg.Visible = false;
-            error_msg.Visible = false;
-
             if(!Page.IsPostBack)
             {
                 eventTypes.DataSource = ViewModels.GameTypes;
@@ -42,14 +39,15 @@ namespace SportsManagementSysGPGC
                 }
                 catch (Exception)
                 {
-                    error_msg.Visible = true;
-                    error_msg.Text = "There is some problem.";
+                    showAlert(Constants.css_error, "Some problem occured.");
                 }
             }
         }
 
         protected void EditEvent(object sender, EventArgs e)
         {
+            alertBox.Visible = false;
+
             var db = new SportsDb();
 
             string name = eventName.Text;
@@ -63,8 +61,7 @@ namespace SportsManagementSysGPGC
                 || string.IsNullOrEmpty(sDate) || string.IsNullOrEmpty(eDate) ||
                 string.IsNullOrEmpty(type))
             {
-                error_msg.Visible = true;
-                error_msg.Text = "All fields are required";
+                showAlert(Constants.css_error, "All fields are required");
 
                 return;
             }
@@ -72,11 +69,19 @@ namespace SportsManagementSysGPGC
             DateTime startdate = Helper.parseDate(sDate);
             DateTime enddate = Helper.parseDate(eDate);
 
-            if (startdate == DateTime.Now.Date || enddate == DateTime.Now.Date)
-            {
-                error_msg.Visible = true;
-                error_msg.Text = "Date is not in valid formate";
+            // when date is not parsed well, then parseDate method return this
+            DateTime tempDate = new DateTime(1, 1, 1);
 
+            if (startdate == tempDate || enddate == tempDate)
+            {
+                showAlert(Constants.css_error, "Date is not in valid formate");
+
+                return;
+            }
+
+            if (enddate < startdate)
+            {
+                showAlert(Constants.css_error, "Start date is less than End date.");
                 return;
             }
 
@@ -86,11 +91,11 @@ namespace SportsManagementSysGPGC
 
             if (ev == null)
             {
-                error_msg.Visible = true;
-                error_msg.Text = "Event is not found.";
+                showAlert(Constants.css_error, "Event is not found.");
 
                 return;
             }
+
             ev.Name = name;
             ev.Venue = venu;
             ev.Type = type;
@@ -98,9 +103,25 @@ namespace SportsManagementSysGPGC
             ev.StartDate = startdate;
             ev.Results = eResult;
 
-            db.SaveChanges();
+            try
+            {
+                db.SaveChanges();
+                Response.Redirect("~/Webforms/EventsManagement/ManageEvents.aspx");
+            }
+            catch (Exception er)
+            {
+                showAlert(Constants.css_error, er.Message + " check if event is not duplicated.");
+                return;
+            }
+        }
 
-            Response.Redirect("~/Webforms/EventsManagement/ManageEvents.aspx");
+        private void showAlert(string css, string msg)
+        {
+            alertBox.Visible = true;
+
+            alertBox.CssClass = css;
+
+            status_msg.Text = msg;
         }
     }
 }

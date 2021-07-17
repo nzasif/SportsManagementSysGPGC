@@ -19,9 +19,9 @@ namespace SportsManagementSysGPGC.utils
 
                 return new DateTime(y, m, d).Date;
             }
-            catch (Exception e)
+            catch
             {
-                return DateTime.Now.Date;
+                return new DateTime(1,1,1);
             }
         }
     }

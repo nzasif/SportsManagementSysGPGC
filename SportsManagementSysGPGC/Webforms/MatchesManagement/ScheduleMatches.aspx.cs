@@ -7,15 +7,12 @@ using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 
-namespace SportsManagementSysGPGC
+namespace SportsManagementSysGPGC.Webforms.MatchesManagement
 {
     public partial class ScheduleMatches : System.Web.UI.Page
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-            success_msg2.Visible = false;
-            error_msg2.Visible = false;
-            
             if(!Page.IsPostBack)
             {
                 var db = new SportsDb();
@@ -35,6 +32,8 @@ namespace SportsManagementSysGPGC
 
         protected void InsertMatch(object sender, EventArgs e)
         {
+            alertBox.Visible = false;
+
             var db = new SportsDb();
 
             string matchType = matchTypes.SelectedValue;
@@ -48,19 +47,15 @@ namespace SportsManagementSysGPGC
                 || string.IsNullOrEmpty(mDate) || string.IsNullOrEmpty(eventId) ||
                 string.IsNullOrEmpty(mTime) || string.IsNullOrEmpty(op))
             {
-                error_msg2.Visible = true;
-                error_msg2.Text = "All fields are required";
-
+                showAlert(Constants.css_error, "All fields are required");
                 return;
             }
 
             DateTime matchDateParsed = Helper.parseDate(mDate);
 
-            if (matchDateParsed == DateTime.Now.Date)
+            if (matchDateParsed == new DateTime(1,1,1) || matchDateParsed < DateTime.Now.Date)
             {
-                error_msg2.Visible = true;
-                error_msg2.Text = "Date is not in valid formate";
-
+                showAlert(Constants.css_error, "Date is not valid.");
                 return;
             }
 
@@ -76,11 +71,25 @@ namespace SportsManagementSysGPGC
                 Date = matchDateParsed.Date
             });
 
-            db.SaveChanges();
+            try
+            {
+                db.SaveChanges();
 
-            success_msg2.Visible = true;
-            success_msg2.Text = "Successfully scheduled.";
+                showAlert(Constants.css_success, "Successfully scheduled.");
+            }
+            catch (Exception er)
+            {
+                showAlert(Constants.css_error, er.Message);
+            }
         }
 
+        private void showAlert(string css, string msg)
+        {
+            alertBox.Visible = true;
+
+            alertBox.CssClass = css;
+
+            status_msg.Text = msg;
+        }
     }
 }

@@ -1,4 +1,11 @@
-﻿<%@ Page Title="Schedule Matches" Language="C#" AutoEventWireup="true" CodeBehind="~/ScheduleMatches.aspx.cs" Inherits="SportsManagementSysGPGC.ScheduleMatches" MasterPageFile="~/Site.Master" %>
+﻿<%@ Page Title="Schedule Matches" Language="C#" AutoEventWireup="true" 
+    CodeBehind="ScheduleMatches.aspx.cs"
+    Inherits="SportsManagementSysGPGC.Webforms.MatchesManagement.ScheduleMatches" MasterPageFile="~/Site.Master" %>
+
+<asp:Content ContentPlaceHolderID="customLinkPlaceHolder1" runat="server">
+    <asp:HyperLink runat="server" NavigateUrl="~/Webforms/EventsManagement/ManageEvents.aspx"
+        Text="Manage Events" />
+</asp:Content>
 
 <asp:Content ContentPlaceHolderID="MainContent" runat="server">
     <section class="content">
@@ -13,10 +20,12 @@
                         </div>
                         <!-- /.card-header -->
                         <div class="card-body">
-                            <div class="form-group">
-                                <asp:Label ID="success_msg2" runat="server" class="alert alert-success" />
-                                <asp:Label ID="error_msg2" runat="server" class="alert alert-danger" />
-                            </div>
+                            <asp:Panel ID="alertBox" runat="server" role="alert" Visible="false">
+                                <asp:Label ID="status_msg" runat="server" />
+                                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                    <span aria-hidden="true">&times;</span>
+                                </button>
+                            </asp:Panel>
                             <div class="form-group">
                                 <label>Select Event</label>
                                 <asp:DropDownList class="form-control" runat="server" ID="events" />
@@ -60,16 +69,9 @@
                                 <!-- /.form group -->
                             </div>
 
-                            <%--<div class="form-group">
-                                <label>Result</label>
-                                <asp:TextBox TextMode="MultiLine" class="form-control"
-                                    Rows="3" placeholder="Enter ..." runat="server" ID="result" />
-                            </div>--%>
-
                             <div class="card-footer">
                                 <asp:Button runat="server" Text="Submit" CssClass="btn btn-primary" OnClick="InsertMatch" />
                             </div>
-
                         </div>
                     </div>
                 </div>

@@ -13,9 +13,6 @@ namespace SportsManagementSysGPGC
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-            success_msg.Visible = false;
-            error_msg.Visible = false;
-
             if(!Page.IsPostBack)
             {
                 eventTypes.DataSource = ViewModels.GameTypes;
@@ -26,6 +23,8 @@ namespace SportsManagementSysGPGC
 
         protected void InsertEvent(object sender, EventArgs e)
         {
+            alertBox.Visible = false;
+
             var db = new SportsDb();
 
             string name = eventName.Text;
@@ -38,8 +37,7 @@ namespace SportsManagementSysGPGC
                 || string.IsNullOrEmpty(sDate) || string.IsNullOrEmpty(eDate) ||
                 string.IsNullOrEmpty(type))
             {
-                error_msg.Visible = true;
-                error_msg.Text = "All fields are required";
+                showAlert(Constants.css_error, "All fields are required");
 
                 return;
             }
@@ -47,11 +45,18 @@ namespace SportsManagementSysGPGC
             DateTime startdate = Helper.parseDate(sDate);
             DateTime enddate = Helper.parseDate(eDate);
 
-            if (startdate == DateTime.Now.Date || enddate == DateTime.Now)
-            {
-                error_msg.Visible = true;
-                error_msg.Text = "Date is not in valid formate";
+            // when date is not parsed well, then parseDate method return this
+            DateTime tempDate = new DateTime(1, 1, 1);
 
+            if (startdate == tempDate || enddate == tempDate || startdate < DateTime.Now.Date)
+            {
+                showAlert(Constants.css_error, "Date is not valid.");
+                return;
+            }
+
+            if (enddate < startdate)
+            {
+                showAlert(Constants.css_error, "Start date is less than End date.");
                 return;
             }
 
@@ -64,16 +69,32 @@ namespace SportsManagementSysGPGC
                 EndDate = enddate
             });
 
-            db.SaveChanges();
+            try
+            {
+                db.SaveChanges();
+            }
+            catch (Exception er)
+            {
+                showAlert(Constants.css_error, er.Message + " check if event is not duplicated.");
 
-            success_msg.Visible = true;
-            success_msg.Text = "Inserted successfully";
+                return;
+            }
 
+            
             eventName.Text = "Enter Name...";
             venue.Text = "Enter Name...";
             eventTypes.SelectedValue = "";
             startdatemask.Text = "";
             enddatemask.Text = "";
+        }
+
+        private void showAlert(string css, string msg)
+        {
+            alertBox.Visible = true;
+
+            alertBox.CssClass = css;
+
+            status_msg.Text = msg;
         }
     }
 }
