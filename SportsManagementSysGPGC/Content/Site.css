@@ -37,3 +37,7 @@ table {
 .card-body {
     overflow: auto;
 }
+
+.content-center {
+    margin: 30px auto;
+}

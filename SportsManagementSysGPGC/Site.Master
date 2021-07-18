@@ -96,10 +96,7 @@
                         <a class="nav-link" data-widget="pushmenu" href="#" role="button"><i class="fas fa-bars"></i></a>
                     </li>
                     <li class="nav-item d-none d-sm-inline-block">
-                        <a href="index3.html" class="nav-link">Home</a>
-                    </li>
-                    <li class="nav-item d-none d-sm-inline-block">
-                        <a href="#" class="nav-link">Contact</a>
+                        <a href="Default.aspx" class="nav-link">Home</a>
                     </li>
                 </ul>
 
@@ -109,19 +106,17 @@
                         <asp:LoginView runat="server" ViewStateMode="Disabled">
                             <AnonymousTemplate>
                                 <a runat="server" href="~/Account/Register">Register</a>
-                                &nbsp;&nbsp:
+                                &nbsp;&nbsp | &nbsp;&nbsp
                                 <a runat="server" href="~/Account/Login">Log in</a>
                             </AnonymousTemplate>
                             <LoggedInTemplate>
-                                <a runat="server" href="~/Account/Manage" title="Manage your account">Hello, <%: Context.User.Identity.GetUserName()  %> !</a>
-                                <asp:LoginStatus runat="server" LogoutAction="Redirect" LogoutText="Log off" LogoutPageUrl="~/" OnLoggingOut="Unnamed_LoggingOut" />
+                                <a runat="server" href="~/Account/Manage" title="Manage your account">
+                                    Hello, <%: Context.User.Identity.GetUserName()  %> !</a>
+                                &nbsp;&nbsp | &nbsp;&nbsp
+                                <asp:LoginStatus runat="server" LogoutAction="Redirect" LogoutText="Log off"
+                                    LogoutPageUrl="~/Account/Login" OnLoggingOut="Unnamed_LoggingOut" />
                             </LoggedInTemplate>
                         </asp:LoginView>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" data-widget="control-sidebar" data-slide="true" href="#" role="button">
-                            <i class="fas fa-th-large"></i>
-                        </a>
                     </li>
                 </ul>
             </nav>
@@ -133,7 +128,7 @@
                 <a href="index3.html" class="brand-link">
                     <asp:Image ImageUrl="~/Content/dist/img/AdminLTELogo.png" runat="server"
                         class="brand-image img-circle elevation-3" Style="opacity: .8" />
-                    <span class="brand-text font-weight-light">GPGC Sports Management Sys.</span>
+                    <span class="brand-text font-weight-light">SMS (GPGC Bannu)</span>
                 </a>
 
                 <!-- Sidebar -->
@@ -153,6 +148,13 @@
                         <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
                             <!-- Add icons to the links using the .nav-icon class
                with font-awesome or any other icon font library -->
+                            <li class="nav-item">
+                                <asp:HyperLink NavigateUrl="~/Webforms/PlayersManagement/ManagePlayers.aspx" runat="server" CssClass="nav-link">
+                                <i class="nav-icon fas fa-swimmer"></i>
+                                    GPGC Players
+                                </asp:HyperLink>
+                            </li>
+
                             <li class="nav-item">
                                 <asp:HyperLink NavigateUrl="~/Webforms/EventsManagement/AddEvent.aspx" runat="server" CssClass="nav-link">
                                 <i class="nav-icon fas fa-plus-circle"></i>
@@ -175,6 +177,13 @@
                             </li>
 
                             <li class="nav-item">
+                                <asp:HyperLink NavigateUrl="~/Webforms/SquadsManagement/ManageSquad.aspx" runat="server" CssClass="nav-link">
+                                <i class="nav-icon fas fa-wrench"></i>
+                                    Manage Squads
+                                </asp:HyperLink>
+                            </li>
+
+                            <li class="nav-item">
                                 <asp:HyperLink NavigateUrl="~/Webforms/MatchesManagement/ScheduleMatches.aspx" runat="server" CssClass="nav-link">
                                 <i class="nav-icon fas fa-calendar"></i>
                                     Schedule Match
@@ -183,7 +192,7 @@
 
                             <li class="nav-item">
                                 <asp:HyperLink NavigateUrl="~/Webforms/MatchesManagement/ManageMatches.aspx" runat="server" CssClass="nav-link">
-                                <i class="nav-icon fas fa-calendar"></i>
+                                <i class="nav-icon fas fa-wrench"></i>
                                     Manage Matches
                                 </asp:HyperLink>
                             </li>
@@ -199,6 +208,18 @@
                                 <asp:HyperLink NavigateUrl="~/Webforms/AssetsManagement/AssignAsset.aspx" runat="server" CssClass="nav-link">
                                 <i class="nav-icon fas fa-tasks"></i>
                                     Assets Assigment
+                                </asp:HyperLink>
+                            </li>
+                            
+                            <li class="nav-item">
+                                <!-- empty -->
+                                <br />
+                            </li>
+
+                            <li class="nav-item">
+                                <asp:HyperLink NavigateUrl="~/Account/ChangePassword.aspx" runat="server" CssClass="nav-link">
+                                <i class="nav-icon fas fa-key"></i>
+                                    Change Password
                                 </asp:HyperLink>
                             </li>
                         </ul>
@@ -253,23 +274,6 @@
 
         }
     </script>
-    <%--    <script src="~/Content/plugins/jquery/jquery.slim.min.js"></script>
-    <script src="~/Content/plugins/jquery/jquery.min.js"></script>
-    <script src="~/Content/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
-    <script src="~/Content/plugins/moment/moment.min.js"></script>
-    <script src="~/Content/plugins/inputmask/jquery.inputmask.min.js"></script>
-    <script src="~/Content/plugins/daterangepicker/daterangepicker.js"></script>
-    <script src="~/Content/plugins/tempusdominus-bootstrap-4/js/tempusdominus-bootstrap-4.min.js"></script>
-    <script src="~/Content/plugins/bootstrap/js/bootstrap.min.js"></script>
-
-
-
-    <script src="~/Content/plugins/overlayScrollbars/js/jquery.overlayScrollbars.min.js"></script>
-    <script src="~/Content/plugins/jquery-ui/jquery-ui.min.js"></script>
-    <script src="~/Content/plugins/overlayScrollbars/js/OverlayScrollbars.min.js"></script>
-    <script src="~/Content/plugins/pace-progress/pace.min.js"></script>
-
-    <script src="~/Content/dist/js/adminlte.min.js"></script>--%>
 
     <asp:ContentPlaceHolder ID="scripts" runat="server">
     </asp:ContentPlaceHolder>

@@ -42,7 +42,7 @@
         <div class="card">
             <div class="card-body">
                 <div class="card-header">
-                    <h4>Add Player to Squad</h4>
+                    <h5>Add Player to Squad</h5>
                     <div class="form-inline">
                         <label>Select Player: &nbsp;</label>
                         <asp:DropDownList ID="playerList" runat="server" CssClass="form-control" />
@@ -79,7 +79,7 @@
                                     <td><%#: Item.Player.Position %></td>
                                     <td>
                                         <asp:Button CssClass="btn btn-danger" runat="server" OnClick="RemoveFromSquad" 
-                                            CommandArgument='<%#: Item.SquadMemberId %>' />
+                                            CommandArgument='<%#: Item.SquadMemberId %>' Text="X" />
                                     </td>
                                 </tr>
                             </ItemTemplate>

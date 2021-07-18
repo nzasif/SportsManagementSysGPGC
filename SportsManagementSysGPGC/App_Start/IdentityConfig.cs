@@ -43,7 +43,7 @@ namespace SportsManagementSysGPGC
             manager.UserValidator = new UserValidator<ApplicationUser>(manager)
             {
                 AllowOnlyAlphanumericUserNames = false,
-                RequireUniqueEmail = true
+                RequireUniqueEmail=true,
             };
 
             // Configure validation logic for passwords
@@ -65,8 +65,8 @@ namespace SportsManagementSysGPGC
             });
 
             // Configure user lockout defaults
-            manager.UserLockoutEnabledByDefault = true;
-            manager.DefaultAccountLockoutTimeSpan = TimeSpan.FromMinutes(5);
+            manager.UserLockoutEnabledByDefault = false;
+            manager.DefaultAccountLockoutTimeSpan = TimeSpan.FromMinutes(10);
             manager.MaxFailedAccessAttemptsBeforeLockout = 5;
 
             manager.EmailService = new EmailService();
@@ -76,6 +76,7 @@ namespace SportsManagementSysGPGC
             {
                 manager.UserTokenProvider = new DataProtectorTokenProvider<ApplicationUser>(dataProtectionProvider.Create("ASP.NET Identity"));
             }
+
             return manager;
         }
     }

@@ -6,6 +6,7 @@ using Microsoft.AspNet.Identity;
 using Microsoft.AspNet.Identity.Owin;
 using Owin;
 using SportsManagementSysGPGC.Models;
+using SportsManagementSysGPGC.Database;
 
 namespace SportsManagementSysGPGC.Account
 {
@@ -15,6 +16,15 @@ namespace SportsManagementSysGPGC.Account
         {
             var manager = Context.GetOwinContext().GetUserManager<ApplicationUserManager>();
             var signInManager = Context.GetOwinContext().Get<ApplicationSignInManager>();
+
+            var db = new SportsDb();
+
+            if (db.AspNetUsers.Any())
+            {
+                ErrorMessage.Text = "Only one account is allowed, if you forgot password then contact the developer.";
+                return;
+            }
+
             var user = new ApplicationUser() { UserName = Email.Text, Email = Email.Text };
             IdentityResult result = manager.Create(user, Password.Text);
             if (result.Succeeded)

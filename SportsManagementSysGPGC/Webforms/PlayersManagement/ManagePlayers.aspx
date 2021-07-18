@@ -133,7 +133,8 @@
                                 <div class="card-footer p-0">
                                     <ul class="nav flex-column">
                                         <li class="nav-item">
-                                            <a href="#" class="nav-link">Class 
+                                            <a href="#" class="nav-link">
+                                                Class 
                                                 <span class="float-right badge bg-primary"><%#: Item.Class %></span>
                                             </a>
                                         </li>
@@ -157,7 +158,8 @@
                                                 <span class="float-right badge bg-cyan"><%#: Item.SquadMembers.Count(p => p.PlayerId == Item.PlayerId) %></span>
                                             </a>
                                         </li>
-                                        <li>
+                                        <li class="p-2">
+                                            <br />
                                             <asp:HyperLink
                                                 NavigateUrl='<%#: "~/Webforms/PlayersManagement/UpdatePlayers.aspx?id=" + Item.PlayerId %>'
                                                 runat="server" CssClass="btn btn-success">
