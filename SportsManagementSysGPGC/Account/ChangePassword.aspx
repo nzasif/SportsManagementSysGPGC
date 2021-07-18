@@ -50,7 +50,7 @@
                 <div class="row">
                     <!-- /.col -->
                     <div class="col-4">
-                        <asp:Button runat="server" OnClick="UpdatePassword" Text="Log in" CssClass="btn btn-default" />
+                        <asp:Button runat="server" OnClick="UpdatePassword" Text="Change Password" CssClass="btn btn-default" />
                     </div>
                     <!-- /.col -->
                 </div>

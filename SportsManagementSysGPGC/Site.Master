@@ -38,7 +38,7 @@
     <link rel="stylesheet" href="~/Content/plugins/summernote/summernote-bs4.min.css">
     <link href="Content/plugins/select2/css/select2.min.css" rel="stylesheet" />
     <link href="Content/plugins/select2-bootstrap4-theme/select2-bootstrap4.min.css" rel="stylesheet" />
-    <!-- my contents -->
+    <!-- my contents --> 
     <link href="~/Content/Site.css" rel="stylesheet" />
 </head>
 

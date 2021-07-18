@@ -82,16 +82,14 @@
                             <asp:DropDownList ID="typesList1" runat="server" CssClass="form-control form-control select2" />
                         </div>
                     </div>
-                    <div class="col-md-4 offset-1 form-group">
+                    <div class="col-md-4 form-group">
                         <label></label>
                         <div class="input-group m-2">
                             <asp:Button runat="server" Text="Add Asset" OnClick="AddOrUpdateAsset" ID="addBtn"
                                 CssClass="btn btn-primary" />
                         </div>
                     </div>
-
                 </div>
-
             </div>
         </div>
 
@@ -99,7 +97,8 @@
         <div class="card">
             <div class="card-header">
                 <div class="row">
-                    <h2 class="card-title col-md-4">Assets
+                    <h2 class="card-title col-md-4">
+                        Assets
                     </h2>
                 </div>
                 <div class="card-tools">
