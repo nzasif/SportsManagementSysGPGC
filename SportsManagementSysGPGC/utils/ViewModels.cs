@@ -29,8 +29,19 @@ namespace SportsManagementSysGPGC.utils
             "Football",
             "Hockey",
             "Vollyball",
-            "Bandmenton",
-            "Boxing"
+            "Badminton",
+            "Boxing",
+            "Tennis",
+            "Judo",
+            "Karate",
+            "Swimming",
+            "Table Tennis",
+            "Squash",
+            "Rugby",
+            "Basketball",
+            "Bodybuilding",
+            "Chess",
+            "Kabaddi"
         };
 
         public static List<string> MatchStatus = new List<string>
