@@ -1,4 +1,5 @@
-﻿<%@ Page Title="Register" Language="C#" MasterPageFile="~/Auth.Master" AutoEventWireup="true" CodeBehind="Register.aspx.cs" Inherits="SportsManagementSysGPGC.Account.Register" %>
+﻿<%@ Page Title="Register" Language="C#" MasterPageFile="~/Auth.Master" AutoEventWireup="true" 
+    CodeBehind="Register.aspx.cs" Inherits="SportsManagementSysGPGC.Account.Register" %>
 
 <asp:Content runat="server" ID="BodyContent" ContentPlaceHolderID="MainContent">
     <div class="login-box">

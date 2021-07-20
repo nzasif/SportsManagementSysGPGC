@@ -119,7 +119,6 @@ namespace SportsManagementSysGPGC.Webforms.PlayersManagement
             try
             {
                 db.SaveChanges();
-
                 Response.Redirect("~/Webforms/PlayersManagement/ManagePlayers.aspx");
 
             } catch(Exception er)

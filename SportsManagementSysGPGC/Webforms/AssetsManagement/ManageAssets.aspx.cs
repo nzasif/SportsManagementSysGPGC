@@ -148,7 +148,6 @@ namespace SportsManagementSysGPGC.Webforms.AssetsManagement
                   || string.IsNullOrEmpty(pdate))
             {
                 showAlert(Constants.css_error, "All fields are required");
-
                 return;
             }
 

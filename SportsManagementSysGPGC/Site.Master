@@ -26,19 +26,12 @@
     <link rel="stylesheet" href="~/Content/plugins/tempusdominus-bootstrap-4/css/tempusdominus-bootstrap-4.min.css">
     <!-- iCheck -->
     <link rel="stylesheet" href="~/Content/plugins/icheck-bootstrap/icheck-bootstrap.min.css">
-    <!-- JQVMap -->
-    <link rel="stylesheet" href="~/Content/plugins/jqvmap/jqvmap.min.css">
     <!-- Theme style -->
     <link rel="stylesheet" href="~/Content/dist/css/adminlte.min.css">
-    <!-- overlayScrollbars -->
-    <link rel="stylesheet" href="~/Content/plugins/overlayScrollbars/css/OverlayScrollbars.min.css">
-    <!-- Daterange picker -->
-    <link rel="stylesheet" href="~/Content/plugins/daterangepicker/daterangepicker.css">
-    <!-- summernote -->
-    <link rel="stylesheet" href="~/Content/plugins/summernote/summernote-bs4.min.css">
+
     <link href="Content/plugins/select2/css/select2.min.css" rel="stylesheet" />
     <link href="Content/plugins/select2-bootstrap4-theme/select2-bootstrap4.min.css" rel="stylesheet" />
-    <!-- my contents --> 
+    <!-- my contents -->
     <link href="~/Content/Site.css" rel="stylesheet" />
 </head>
 
@@ -68,14 +61,10 @@
                     <asp:ScriptReference Path="~/Content/plugins/select2/js/select2.full.min.js"></asp:ScriptReference>
                     <asp:ScriptReference Path="~/Content/plugins/moment/moment.min.js"></asp:ScriptReference>
                     <asp:ScriptReference Path="~/Content/plugins/inputmask/jquery.inputmask.min.js"></asp:ScriptReference>
-                    <asp:ScriptReference Path="~/Content/plugins/daterangepicker/daterangepicker.js"></asp:ScriptReference>
                     <asp:ScriptReference Path="~/Content/plugins/tempusdominus-bootstrap-4/js/tempusdominus-bootstrap-4.min.js"></asp:ScriptReference>
                     <asp:ScriptReference Path="~/Content/plugins/bootstrap/js/bootstrap.min.js"></asp:ScriptReference>
 
-                    <asp:ScriptReference Path="~/Content/plugins/overlayScrollbars/js/jquery.overlayScrollbars.min.js"></asp:ScriptReference>
                     <asp:ScriptReference Path="~/Content/plugins/jquery-ui/jquery-ui.min.js"></asp:ScriptReference>
-                    <asp:ScriptReference Path="~/Content/plugins/overlayScrollbars/js/OverlayScrollbars.min.js"></asp:ScriptReference>
-                    <asp:ScriptReference Path="~/Content/plugins/pace-progress/pace.min.js"></asp:ScriptReference>
                     <asp:ScriptReference Path="Content/plugins/bs-custom-file-input/bs-custom-file-input.min.js"></asp:ScriptReference>
                     <asp:ScriptReference Path="~/Content/dist/js/adminlte.min.js"></asp:ScriptReference>
                 </Scripts>
@@ -110,8 +99,7 @@
                                 <a runat="server" href="~/Account/Login">Log in</a>
                             </AnonymousTemplate>
                             <LoggedInTemplate>
-                                <a runat="server" href="~/Account/Manage" title="Manage your account">
-                                    Hello, <%: Context.User.Identity.GetUserName()  %> !</a>
+                                <a runat="server" href="#" title="Manage your account">Hello, <%: Context.User.Identity.GetUserName()  %> !</a>
                                 &nbsp;&nbsp | &nbsp;&nbsp
                                 <asp:LoginStatus runat="server" LogoutAction="Redirect" LogoutText="Log off"
                                     LogoutPageUrl="~/Account/Login" OnLoggingOut="Unnamed_LoggingOut" />
@@ -126,7 +114,7 @@
             <aside class="main-sidebar sidebar-dark-primary elevation-4">
                 <!-- Brand Logo -->
                 <a href="index3.html" class="brand-link">
-                    <asp:Image ImageUrl="~/Content/dist/img/AdminLTELogo.png" runat="server"
+                    <asp:Image ImageUrl="~/Content/dist/img/logo.png" runat="server"
                         class="brand-image img-circle elevation-3" Style="opacity: .8" />
                     <span class="brand-text font-weight-light">SMS (GPGC Bannu)</span>
                 </a>
@@ -210,7 +198,7 @@
                                     Assets Assigment
                                 </asp:HyperLink>
                             </li>
-                            
+
                             <li class="nav-item">
                                 <!-- empty -->
                                 <br />
@@ -259,12 +247,16 @@
         </form>
     </div>
     <footer class="main-footer">
-        <strong>Copyright &copy; 2021 <a href="~">Sports Management System</a>.</strong>
+        <strong>Copyright &copy; 2021
+            <asp:HyperLink NavigateUrl="~/Default.aspx" runat="server">
+                Sports Management System GPGC Bannu.
+            </asp:HyperLink>
+        </strong>
         All rights reserved.
-   
-                    <div class="float-right d-none d-sm-inline-block">
-                        <b>Version</b> 3.1.0
-                    </div>
+        
+        <div class="float-right d-none d-sm-inline-block">
+            <b>Version</b> 3.1.0
+        </div>
     </footer>
     <!-- Resolve conflict in jQuery UI tooltip with Bootstrap tooltip -->
     <script>

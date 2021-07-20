@@ -80,7 +80,7 @@ namespace SportsManagementSysGPGC.Webforms.AssetsManagement
             }
             catch (Exception er)
             {
-                showAlert(Constants.css_error, er.Message);
+                showAlert(Constants.css_error, er.Message + " (requested resource may be null.)");
             }
             
         }

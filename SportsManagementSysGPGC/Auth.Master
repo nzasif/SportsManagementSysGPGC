@@ -16,27 +16,10 @@
     <!-- My contents -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <!-- Google Font: Source Sans Pro -->
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
     <!-- Font Awesome -->
-    <link rel="stylesheet" href="~/Content/plugins/fontawesome-free/css/all.min.css">
-    <!-- Ionicons -->
-    <link rel="stylesheet" href="https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css">
-    <!-- Tempusdominus Bootstrap 4 -->
-    <link rel="stylesheet" href="~/Content/plugins/tempusdominus-bootstrap-4/css/tempusdominus-bootstrap-4.min.css">
-    <!-- iCheck -->
-    <link rel="stylesheet" href="~/Content/plugins/icheck-bootstrap/icheck-bootstrap.min.css">
-    <!-- JQVMap -->
-    <link rel="stylesheet" href="~/Content/plugins/jqvmap/jqvmap.min.css">
+    <link rel="stylesheet" href="~/Content/plugins/fontawesome-free/css/all.min.css" />
     <!-- Theme style -->
     <link rel="stylesheet" href="~/Content/dist/css/adminlte.min.css">
-    <!-- overlayScrollbars -->
-    <link rel="stylesheet" href="~/Content/plugins/overlayScrollbars/css/OverlayScrollbars.min.css">
-    <!-- Daterange picker -->
-    <link rel="stylesheet" href="~/Content/plugins/daterangepicker/daterangepicker.css">
-    <!-- summernote -->
-    <link rel="stylesheet" href="~/Content/plugins/summernote/summernote-bs4.min.css">
-    <link href="Content/plugins/select2-bootstrap4-theme/select2-bootstrap4.min.css" rel="stylesheet" />
     <!-- my contents -->
     <link href="~/Content/Site.css" rel="stylesheet" />
 </head>
@@ -60,25 +43,13 @@
                     <asp:ScriptReference Name="Focus.js" Assembly="System.Web" Path="~/Scripts/WebForms/Focus.js" />
                     <asp:ScriptReference Name="WebFormsBundle" />
 
-                    <asp:ScriptReference Path="~/Content/plugins/jquery/jquery.slim.min.js"></asp:ScriptReference>
                     <asp:ScriptReference Path="~/Content/plugins/jquery/jquery.min.js"></asp:ScriptReference>
                     <asp:ScriptReference Path="~/Content/plugins/bootstrap/js/bootstrap.bundle.min.js"></asp:ScriptReference>
-                    <asp:ScriptReference Path="~/Content/plugins/select2/js/select2.full.min.js"></asp:ScriptReference>
-                    <asp:ScriptReference Path="~/Content/plugins/moment/moment.min.js"></asp:ScriptReference>
-                    <asp:ScriptReference Path="~/Content/plugins/inputmask/jquery.inputmask.min.js"></asp:ScriptReference>
-                    <asp:ScriptReference Path="~/Content/plugins/daterangepicker/daterangepicker.js"></asp:ScriptReference>
-                    <asp:ScriptReference Path="~/Content/plugins/tempusdominus-bootstrap-4/js/tempusdominus-bootstrap-4.min.js"></asp:ScriptReference>
                     <asp:ScriptReference Path="~/Content/plugins/bootstrap/js/bootstrap.min.js"></asp:ScriptReference>
-
-                    <asp:ScriptReference Path="~/Content/plugins/overlayScrollbars/js/jquery.overlayScrollbars.min.js"></asp:ScriptReference>
                     <asp:ScriptReference Path="~/Content/plugins/jquery-ui/jquery-ui.min.js"></asp:ScriptReference>
-                    <asp:ScriptReference Path="~/Content/plugins/overlayScrollbars/js/OverlayScrollbars.min.js"></asp:ScriptReference>
-                    <asp:ScriptReference Path="~/Content/plugins/pace-progress/pace.min.js"></asp:ScriptReference>
-                    <asp:ScriptReference Path="Content/plugins/bs-custom-file-input/bs-custom-file-input.min.js"></asp:ScriptReference>
                     <asp:ScriptReference Path="~/Content/dist/js/adminlte.min.js"></asp:ScriptReference>
                 </Scripts>
             </asp:ScriptManager>
-
 
             <!-- Preloader -->
             <div class="preloader flex-column justify-content-center align-items-center">

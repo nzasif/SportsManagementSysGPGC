@@ -68,7 +68,9 @@
                                 <tr>
                                     <td>
                                         <div class="attachment-img">
-                                            <asp:Image runat="server" ImageUrl='<%#: Item.Player.ImgUrl %>' Width="60" Height="60" />
+                                            <asp:Image runat="server" 
+                                                ImageUrl='<%#: (Item.Player.ImgUrl == null) ? "../../Content/dist/img/avatar.png" : Item.Player.ImgUrl %>'
+                                                Width="60" Height="60" />
                                         </div>
                                     </td>
                                     <td><%#: Item.Player.FullName %></td>

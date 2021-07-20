@@ -158,6 +158,25 @@
     <Content Include="Account\ChangePassword.aspx" />
     <Content Include="Account\Login.aspx" />
     <Content Include="Account\Register.aspx" />
+    <Content Include="Content\dist\css\adminlte.min.css" />
+    <Content Include="Content\dist\css\alt\adminlte.components.css" />
+    <Content Include="Content\dist\css\alt\adminlte.components.min.css" />
+    <Content Include="Content\dist\css\alt\adminlte.core.css" />
+    <Content Include="Content\dist\css\alt\adminlte.core.min.css" />
+    <Content Include="Content\dist\css\alt\adminlte.extra-components.css" />
+    <Content Include="Content\dist\css\alt\adminlte.extra-components.min.css" />
+    <Content Include="Content\dist\css\alt\adminlte.pages.css" />
+    <Content Include="Content\dist\css\alt\adminlte.pages.min.css" />
+    <Content Include="Content\dist\css\alt\adminlte.plugins.css" />
+    <Content Include="Content\dist\css\alt\adminlte.plugins.min.css" />
+    <Content Include="Content\dist\img\AdminLTELogo.png" />
+    <Content Include="Content\dist\img\boxed-bg.jpg" />
+    <Content Include="Content\dist\img\boxed-bg.png" />
+    <Content Include="Content\dist\img\default-150x150.png" />
+    <Content Include="Content\dist\img\icons.png" />
+    <Content Include="Content\dist\js\adminlte.js" />
+    <Content Include="Content\dist\js\adminlte.min.js" />
+    <Content Include="Content\dist\js\demo.js" />
     <Content Include="Database\sportsDb.sql" />
     <Content Include="Notes.txt" />
     <Content Include="Webforms\AssetsManagement\AssignAsset.aspx" />
@@ -592,16 +611,6 @@
     <Content Include="Content\plugins\tempusdominus-bootstrap-4\js\tempusdominus-bootstrap-4.js" />
     <Content Include="Content\plugins\tempusdominus-bootstrap-4\js\tempusdominus-bootstrap-4.min.js" />
     <Content Include="Content\Site.css" />
-    <Content Include="Database\SportsDb.Context.tt">
-      <Generator>TextTemplatingFileGenerator</Generator>
-      <DependentUpon>SportsDb.edmx</DependentUpon>
-      <LastGenOutput>SportsDb.Context.cs</LastGenOutput>
-    </Content>
-    <Content Include="Database\SportsDb.tt">
-      <Generator>TextTemplatingFileGenerator</Generator>
-      <DependentUpon>SportsDb.edmx</DependentUpon>
-      <LastGenOutput>SportsDb.cs</LastGenOutput>
-    </Content>
     <Content Include="Default.aspx" />
     <Content Include="favicon.ico" />
     <Content Include="fonts\glyphicons-halflings-regular.svg" />
@@ -631,13 +640,16 @@
     <Content Include="Content\plugins\moment\moment-with-locales.min.js.map" />
     <Content Include="Content\plugins\moment\moment.min.js.map" />
     <Content Include="Webforms\PlayersManagement\UpdatePlayers.aspx" />
-    <EntityDeploy Include="Database\SportsDb.edmx">
-      <Generator>EntityModelCodeGenerator</Generator>
-      <LastGenOutput>SportsDb.Designer.cs</LastGenOutput>
-    </EntityDeploy>
-    <Content Include="Database\SportsDb.edmx.diagram">
-      <DependentUpon>SportsDb.edmx</DependentUpon>
-    </Content>
+    <Content Include="Content\dist\css\alt\adminlte.components.css.map" />
+    <Content Include="Content\dist\css\alt\adminlte.components.min.css.map" />
+    <Content Include="Content\dist\css\alt\adminlte.core.css.map" />
+    <Content Include="Content\dist\css\alt\adminlte.core.min.css.map" />
+    <Content Include="Content\dist\css\alt\adminlte.extra-components.css.map" />
+    <Content Include="Content\dist\css\alt\adminlte.extra-components.min.css.map" />
+    <Content Include="Content\dist\css\alt\adminlte.pages.css.map" />
+    <Content Include="Content\dist\css\alt\adminlte.pages.min.css.map" />
+    <Content Include="Content\dist\css\alt\adminlte.plugins.css.map" />
+    <Content Include="Content\dist\css\alt\adminlte.plugins.min.css.map" />
     <None Include="Properties\PublishProfiles\CustomProfile.pubxml" />
     <None Include="Scripts\jquery-3.3.1.intellisense.js" />
     <Content Include="Webforms\EventsManagement\ManageEvents.aspx" />
@@ -704,6 +716,20 @@
     <Compile Include="Auth.Master.designer.cs">
       <DependentUpon>Auth.Master</DependentUpon>
     </Compile>
+    <Compile Include="Database\AspNetRole.cs" />
+    <Compile Include="Database\AspNetUser.cs" />
+    <Compile Include="Database\AspNetUserClaim.cs" />
+    <Compile Include="Database\AspNetUserLogin.cs" />
+    <Compile Include="Database\AssetAssignment.cs" />
+    <Compile Include="Database\C__MigrationHistory.cs" />
+    <Compile Include="Database\Event.cs" />
+    <Compile Include="Database\Match.cs" />
+    <Compile Include="Database\Player.cs" />
+    <Compile Include="Database\SportAsset.cs" />
+    <Compile Include="Database\SportsDb.cs" />
+    <Compile Include="Database\Squad.cs" />
+    <Compile Include="Database\SquadMember.cs" />
+    <Compile Include="Database\sysdiagram.cs" />
     <Compile Include="Webforms\AssetsManagement\AssignAsset.aspx.cs">
       <DependentUpon>AssignAsset.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -799,72 +825,6 @@
     <Compile Include="App_Start\IdentityConfig.cs" />
     <Compile Include="App_Start\RouteConfig.cs" />
     <Compile Include="App_Start\Startup.Auth.cs" />
-    <Compile Include="Database\AspNetRole.cs">
-      <DependentUpon>SportsDb.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Database\AspNetUser.cs">
-      <DependentUpon>SportsDb.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Database\AspNetUserClaim.cs">
-      <DependentUpon>SportsDb.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Database\AspNetUserLogin.cs">
-      <DependentUpon>SportsDb.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Database\AssetAssignment.cs">
-      <DependentUpon>SportsDb.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Database\C__MigrationHistory.cs">
-      <DependentUpon>SportsDb.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Database\Event.cs">
-      <DependentUpon>SportsDb.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Database\Manager.cs">
-      <DependentUpon>SportsDb.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Database\Match.cs">
-      <DependentUpon>SportsDb.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Database\Player.cs">
-      <DependentUpon>SportsDb.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Database\SportAsset.cs">
-      <DependentUpon>SportsDb.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Database\SportsDb.Context.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>SportsDb.Context.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Database\SportsDb.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>SportsDb.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Database\SportsDb.Designer.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>SportsDb.edmx</DependentUpon>
-    </Compile>
-    <Compile Include="Database\sp_helpdiagramdefinition_Result.cs">
-      <DependentUpon>SportsDb.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Database\sp_helpdiagrams_Result.cs">
-      <DependentUpon>SportsDb.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Database\Squad.cs">
-      <DependentUpon>SportsDb.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Database\SquadMember.cs">
-      <DependentUpon>SportsDb.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Database\sysdiagram.cs">
-      <DependentUpon>SportsDb.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Database\Team.cs">
-      <DependentUpon>SportsDb.tt</DependentUpon>
-    </Compile>
     <Compile Include="Default.aspx.cs">
       <DependentUpon>Default.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>

@@ -123,7 +123,8 @@
                                 <!-- Add the bg color to the header using any of the bg-* classes -->
                                 <div class="widget-user-header bg-warning">
                                     <div class="widget-user-image">
-                                        <asp:Image runat="server" ImageUrl='<%#: Item.ImgUrl %>'
+                                        <asp:Image runat="server" 
+                                            ImageUrl='<%#: (Item.ImgUrl == null) ? "../../Content/dist/img/avatar.png" : Item.ImgUrl %>'
                                             class="img-circle elevation-2" alt="User Avatar" />
                                     </div>
                                     <!-- /.widget-user-image -->
@@ -154,7 +155,7 @@
                                             </a>
                                         </li>
                                         <li class="nav-item">
-                                            <a href="#" class="nav-link">Total Matches Played  
+                                            <a href="#" class="nav-link">Participations in Events 
                                                 <span class="float-right badge bg-cyan"><%#: Item.SquadMembers.Count(p => p.PlayerId == Item.PlayerId) %></span>
                                             </a>
                                         </li>

@@ -30,7 +30,7 @@ namespace SportsManagementSysGPGC.Models
     public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
     {
         public ApplicationDbContext()
-            : base("DefaultConnection", throwIfV1Schema: false)
+            : base("SportsDb", throwIfV1Schema: false)
         {
         }
 
