@@ -136,7 +136,7 @@ namespace SportsManagementSysGPGC.Webforms.PlayersManagement
             }
             else
             {
-                PlayersRepeater.DataSource = db.Players.ToList();
+                PlayersRepeater.DataSource = db.Players.Where(p => p.IsRemoved == false).ToList();
             }
 
             PlayersRepeater.DataBind();
