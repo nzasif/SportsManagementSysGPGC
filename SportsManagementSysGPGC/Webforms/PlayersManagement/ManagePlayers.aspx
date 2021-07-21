@@ -6,7 +6,7 @@
 
         <div class="card">
             <div class="card-header">
-                <h3 class="card-title col-4">Add New Player
+                <h3 class="card-title col-md-4">Add New Player
                 </h3>
             </div>
 
@@ -18,19 +18,19 @@
                     </button>
                 </asp:Panel>
                 <div class="row">
-                    <div class="col-4">
+                    <div class="col-md-4">
                         <div class="form-group">
                             <label for="">Name: </label>
                             <asp:TextBox ID="playerName" class="form-control" placeholder="Enter Name..." runat="server" />
                         </div>
                     </div>
-                    <div class="col-4">
+                    <div class="col-md-4">
                         <div class="form-group">
                             <label for="">Father Name: </label>
                             <asp:TextBox ID="fatherName" class="form-control" placeholder="Enter Title..." runat="server" />
                         </div>
                     </div>
-                    <div class="col-4">
+                    <div class="col-md-4">
                         <div class="form-group">
                             <label for="">Class</label>
                             <asp:TextBox ID="pclass" class="form-control" placeholder="Enter Title..." runat="server" />
@@ -39,7 +39,7 @@
                 </div>
                 <!-- sencond row -->
                 <div class="row">
-                    <div class="form-group col-4">
+                    <div class="form-group col-md-4">
                         <label>Contact:</label>
                         <div class="input-group">
                             <div class="input-group-prepend">
@@ -50,7 +50,7 @@
                         </div>
                         <!-- /.input group -->
                     </div>
-                    <div class="col-4">
+                    <div class="col-md-4">
                         <div class="form-group">
                             <label>Select Team:</label>
                             <div>
@@ -58,7 +58,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-4">
+                    <div class="col-md-4">
                         <div class="form-group">
                             <label for="">Positon</label>
                             <asp:TextBox ID="pPosition" class="form-control" placeholder="Enter Position..." runat="server" />
@@ -103,7 +103,7 @@
         <div class="card">
             <div class="card-header">
                 <div class="row">
-                    <h3 class="card-title col-4">Players
+                    <h3 class="card-title col-md-4">Players
                     </h3>
                 </div>
                 <div class="card-tools">
@@ -119,7 +119,7 @@
                 <div class="row">
                     <asp:Repeater ID="PlayersRepeater" runat="server" ItemType="SportsManagementSysGPGC.Database.Player">
                         <ItemTemplate>
-                            <div class="card-widget widget-user-2 col-4 player-card">
+                            <div class="card-widget widget-user-2 col-md-4 player-card">
                                 <!-- Add the bg color to the header using any of the bg-* classes -->
                                 <div class="widget-user-header bg-warning">
                                     <div class="widget-user-image">
