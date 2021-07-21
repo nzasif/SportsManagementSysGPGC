@@ -136,7 +136,7 @@
                                         <small>Price: <%#: Item.UnitPrice %></small>
                                     </td>
                                     <td><%#: Item.Category %></td>
-                                    <td><%#: Item.PurchaseDate.ToShortDateString() %></td>
+                                    <td><%#: Item.PurchaseDate.ToString("dd/MM/yyyy")  %></td>
                                     <td><%#: Item.Status %></td>
                                     <td>
                                         <span class='badge p-2 m-1 <%#: (Item.IsAvailable == true) ? "bg-success" : "bg-danger" %>'>

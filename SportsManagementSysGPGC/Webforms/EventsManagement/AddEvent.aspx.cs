@@ -72,6 +72,7 @@ namespace SportsManagementSysGPGC
             try
             {
                 db.SaveChanges();
+                showAlert(Constants.css_success, "Added successfully.");
             }
             catch (Exception er)
             {

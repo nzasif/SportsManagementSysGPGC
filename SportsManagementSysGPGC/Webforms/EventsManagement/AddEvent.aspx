@@ -1,4 +1,4 @@
-﻿<%@ Page Title="Add New Event" Language="C#" AutoEventWireup="true" CodeBehind="AddEvent.aspx.cs" 
+﻿<%@ Page Title="Add New Event" Language="C#" AutoEventWireup="true" CodeBehind="AddEvent.aspx.cs"
     Inherits="SportsManagementSysGPGC.AddEvent" MasterPageFile="~/Site.Master" %>
 
 <asp:Content ContentPlaceHolderID="customLinkPlaceHolder1" runat="server">
@@ -39,27 +39,28 @@
                                 <asp:DropDownList class="form-control" runat="server" ID="eventTypes" />
                             </div>
                             <!-- Date dd/mm/yyyy -->
-                            <div class="form-group row">
-                                <label class="col-2">Start Date:</label>
-                                <div class="input-group col-3">
-                                    <div class="input-group-prepend">
-                                        <span class="input-group-text"><i class="far fa-calendar-alt"></i></span>
-                                    </div>
-                                    <asp:TextBox ID="startdatemask" class="form-control" data-inputmask-alias="datetime" data-inputmask-inputformat="dd/mm/yyyy" data-mask="" runat="server" />
-                                </div>
-
-                                <label class="col-2 offset-2">End Date:</label>
-                                <div class="input-group col-3">
-                                    <div class="input-group-prepend">
-                                        <span class="input-group-text"><i class="far fa-calendar-alt"></i></span>
-                                    </div>
-                                    <asp:TextBox ID="enddatemask" class="form-control" data-inputmask-alias="datetime" data-inputmask-inputformat="dd/mm/yyyy" data-mask="" runat="server" />
-                                </div>
-                                <!-- /.input group -->
-                            </div>
                             <div class="row">
+                                <div class="form-group col-md-5">
+                                    <label>Start Date:</label>
+                                    <div class="input-group">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text"><i class="far fa-calendar-alt"></i></span>
+                                        </div>
+                                        <asp:TextBox ID="startdatemask" class="form-control" data-inputmask-alias="datetime" data-inputmask-inputformat="dd/mm/yyyy" data-mask="" runat="server" />
+                                    </div>
+                                </div>
+                                <div class="form-group col-md-5 offset-md-2">
+                                    <label>End Date:</label>
+                                    <div class="input-group">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text"><i class="far fa-calendar-alt"></i></span>
+                                        </div>
+                                        <asp:TextBox ID="enddatemask" class="form-control" data-inputmask-alias="datetime" 
+                                            data-inputmask-inputformat="dd/mm/yyyy" data-mask="" runat="server" />
+                                    </div>
+                                    <!-- /.input group -->
+                                </div>
                             </div>
-
                             <div class="card-footer">
                                 <asp:Button runat="server" Text="Submit" CssClass="btn btn-primary" OnClick="InsertEvent" />
                             </div>

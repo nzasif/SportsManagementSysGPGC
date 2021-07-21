@@ -140,6 +140,12 @@
                                             </a>
                                         </li>
                                         <li class="nav-item">
+                                            <a href="#" class="nav-link">
+                                                Date of Birth 
+                                                <span class="float-right badge bg-fuchsia"><%#: Item.DOB.ToString("dd/MM/yyyy") %></span>
+                                            </a>
+                                        </li>
+                                        <li class="nav-item">
                                             <a href="#" class="nav-link">Contact 
                                                 <span class="float-right badge bg-info"><%#: Item.Contact %></span>
                                             </a>

@@ -16,8 +16,10 @@ namespace SportsManagementSysGPGC.Webforms.MatchesManagement
             if(!Page.IsPostBack)
             {
                 var db = new SportsDb();
+                var d = DateTime.Now.Date;
 
-                var regedEvents = db.Events.ToList();
+                // do not include expire events...
+                var regedEvents = db.Events.Where(eve => eve.EndDate >= d).ToList();
 
                 events.DataSource = regedEvents;
                 events.DataValueField = "EventId";
@@ -60,6 +62,20 @@ namespace SportsManagementSysGPGC.Webforms.MatchesManagement
             }
 
             int eId = int.Parse(eventId);
+            Event ev = db.Events.Where(eve => eve.EventId == eId).FirstOrDefault();
+
+            if(!ev.Type.Equals(matchType))
+            {
+                showAlert(Constants.css_error, "Match and Event types must be same; [Event type: " + ev.Type + "]");
+                return;
+            }
+
+            if (matchDateParsed > ev.EndDate || matchDateParsed < ev.StartDate)
+            {
+                showAlert(Constants.css_error, "Date showed be in range with the Event date. [ Event Date => " + 
+                    ev.StartDate.ToString("dd/MM/yyyy") + "-" + ev.EndDate.ToString("dd/MM/yyyy") + " ]");
+                return;
+            }
 
             db.Matches.Add(new Match
             {
@@ -74,7 +90,6 @@ namespace SportsManagementSysGPGC.Webforms.MatchesManagement
             try
             {
                 db.SaveChanges();
-
                 showAlert(Constants.css_success, "Successfully scheduled.");
             }
             catch (Exception er)

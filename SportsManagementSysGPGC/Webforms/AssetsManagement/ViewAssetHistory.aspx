@@ -62,26 +62,18 @@
                                         <br />
                                         <small>
                                             <%#: "For: " + Item.Match.Type + " match vs " + Item.Match.Opponent +
-                                                    " [ " + Item.Match.Date.ToShortDateString() + " ] " %>
+                                                    " [ " + Item.Match.Date.ToString("dd/MM/yyyy") + " ] " %>
                                         </small>
                                         <br />
                                         <small>
                                             <%#: "Event: " + Item.Match.Event.Name %>
                                         </small>
                                     </td>
-                                    <td><%#: Item.AssignmentDate.ToShortDateString() %></td>
+                                    <td><%#: Item.AssignmentDate.ToString("dd/MM/yyyy")  %></td>
                                     <td><%# (Item.ReturnDate == new DateTime(1, 1, 1)) ?
-                                                "Not yet returned" : Item.ReturnDate.ToShortDateString() %>
+                                                "Not yet returned" : Item.ReturnDate.ToString("dd/MM/yyyy")  %>
                                     </td>
                                     <td><%#: Item.ReturnStatus %></td>
-
-                                    <%--<td>
-                                        <asp:Button runat="server" Text="Edit" CssClass="btn btn-secondary"
-                                            OnClick="PrepareForEdit" CommandArgument='<%#: Item.AssetId %>' />
-                                        &nbsp;&nbsp;&nbsp;&nbsp;
-                                        <asp:Button runat="server" Text="X" CssClass="btn btn-danger"
-                                            OnClick="DeleteAsset" CommandArgument='<%#: Item.AssetId %>' />
-                                    </td>--%>
                                 </tr>
                             </ItemTemplate>
                         </asp:Repeater>

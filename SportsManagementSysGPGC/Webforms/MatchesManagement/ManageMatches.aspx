@@ -47,7 +47,7 @@
                                     <td>
                                         <b><%#: Item.Type %> Match</b>
                                         <br />
-                                        <small>Date: <%#: Item.Date.ToShortDateString() %> 
+                                        <small>Date: <%#: Item.Date.ToString("dd/MM/yyyy") %> 
                                             Time: <%#: Item.Time %>
                                         </small>
                                         <br />

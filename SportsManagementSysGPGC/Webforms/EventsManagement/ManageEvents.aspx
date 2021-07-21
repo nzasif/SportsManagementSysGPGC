@@ -36,8 +36,8 @@
                                         <b><%#: Item.Name %></b>
                                         <br />
                                         <small>
-                                            From <%#: Item.StartDate.ToShortDateString() %> 
-                                            to <%#: Item.EndDate.ToShortDateString() %>
+                                            From <%#: Item.StartDate.ToString("dd/MM/yyyy") %> 
+                                            to <%#: Item.EndDate.ToString("dd/MM/yyyy") %>
                                         </small>
                                         <br />
                                         <small>
