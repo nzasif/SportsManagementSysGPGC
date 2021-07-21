@@ -1,4 +1,4 @@
-﻿<%@ Page Title="Schedule Matches" Language="C#" AutoEventWireup="true" 
+﻿<%@ Page Title="Schedule Matches" Language="C#" AutoEventWireup="true"
     CodeBehind="ScheduleMatches.aspx.cs"
     Inherits="SportsManagementSysGPGC.Webforms.MatchesManagement.ScheduleMatches" MasterPageFile="~/Site.Master" %>
 
@@ -43,19 +43,19 @@
                                 <asp:TextBox ID="opponentTeam" class="form-control" placeholder="Enter opponent" runat="server" />
                             </div>
                             <!-- Date dd/mm/yyyy -->
-                            <div class="form-group row">
-                                <label class="col-1">Date:</label>
-                                <div class="col-4">
+                            <div class="row">
+                                <div class="form-group col-md-5">
+                                    <label>Date:</label>
                                     <div class="input-group">
-                                    <div class="input-group-prepend">
-                                        <span class="input-group-text"><i class="far fa-calendar-alt"></i></span>
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text"><i class="far fa-calendar-alt"></i></span>
+                                        </div>
+                                        <asp:TextBox ID="matchDate" class="form-control" data-inputmask-alias="datetime" data-inputmask-inputformat="dd/mm/yyyy" data-mask="" runat="server" />
                                     </div>
-                                    <asp:TextBox ID="matchDate" class="form-control" data-inputmask-alias="datetime" data-inputmask-inputformat="dd/mm/yyyy" data-mask="" runat="server" />
-                                </div>
                                 </div>
 
-                                <label class="col-1 offset-1">Time:</label>
-                                <div class="bootstrap-timepicker col-4">
+                                <div class="bootstrap-timepicker col-md-5 offset-md-2">
+                                    <label>Time:</label>
                                     <div class="form-group">
                                         <div class="input-group date" id="timepicker" data-target-input="nearest">
                                             <asp:TextBox ID="matchTime" runat="server" class="form-control datetimepicker-input" data-target="#timepicker" />
@@ -69,13 +69,14 @@
                                 <!-- /.form group -->
                             </div>
 
-                            <div class="card-footer">
-                                <asp:Button runat="server" Text="Submit" CssClass="btn btn-primary" OnClick="InsertMatch" />
-                            </div>
+                        </div>
+
+                        <div class="card-footer">
+                            <asp:Button runat="server" Text="Submit" CssClass="btn btn-primary" OnClick="InsertMatch" />
                         </div>
                     </div>
+            <!-- /.card -->
                 </div>
-                <!-- /.card -->
             </div>
         </div>
     </section>

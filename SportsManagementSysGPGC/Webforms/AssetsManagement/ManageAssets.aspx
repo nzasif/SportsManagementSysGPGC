@@ -111,7 +111,7 @@
                 </div>
             </div>
             <div class="card-body p-0">
-                <table class="table table-bordered">
+                <table class="table table-bordered my-table">
                     <thead>
                         <tr>
                             <th>Asset disc.</th>

@@ -32,7 +32,7 @@
                 </div>
             </div>
             <div class="card-body p-0">
-                <table class="table table-bordered projects">
+                <table class="table table-bordered projects my-table">
                     <thead>
                         <tr style="background-color: dimgrey; color: whitesmoke">
                             <th>Match</th>

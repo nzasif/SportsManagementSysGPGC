@@ -43,7 +43,7 @@
                         <span aria-hidden="true">&times;</span>
                     </button>
                 </asp:Panel>
-                <table class="table table-bordered">
+                <table class="table table-bordered my-table">
                     <thead>
                         <tr>
                             <th>Assignment</th>

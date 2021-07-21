@@ -51,7 +51,7 @@
                     </div>
                 </div>
                 <div class="row">
-                    <table class="table table-bordered">
+                    <table class="table table-bordered my-table">
                         <tr>
                             <th>--</th>
                             <th>Name</th>
