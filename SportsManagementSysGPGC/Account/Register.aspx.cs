@@ -21,7 +21,7 @@ namespace SportsManagementSysGPGC.Account
 
             if (db.AspNetUsers.Any())
             {
-                ErrorMessage.Text = "Only one account is allowed, if you forgot password then contact the developer.";
+                ErrorMessage.Text = "Admin account is already there, if you have forgot password then contact the developer.";
                 return;
             }
 

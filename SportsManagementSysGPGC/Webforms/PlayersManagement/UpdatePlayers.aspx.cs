@@ -36,7 +36,7 @@ namespace SportsManagementSysGPGC.Webforms.PlayersManagement
 
                     playerName.Text = player.FullName;
                     pclass.Text = player.Class;
-                    fatherName.Text = player.FullName;
+                    fatherName.Text = player.FatherName;
                     dobTextBox.Text = player.DOB.ToShortDateString();
                     pPosition.Text = player.Position;
                     teamList1.SelectedValue = player.TeamName;
