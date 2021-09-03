@@ -6,7 +6,8 @@
 
         <div class="card">
             <div class="card-header">
-                <h3 class="card-title col-md-4">Add New Player
+                <h3 class="card-title col-md-4">
+                    Add New Player
                 </h3>
             </div>
 
@@ -17,6 +18,13 @@
                         <span aria-hidden="true">&times;</span>
                     </button>
                 </asp:Panel>
+                <asp:RegularExpressionValidator runat="server" ControlToValidate="playerName" 
+                    ErrorMessage="Error: Name is not valid, only alphabets and spaces are allowed." 
+                    ValidationExpression="^[a-zA-Z]+([\s][a-zA-Z]+)*" ForeColor="Red" />
+                <br />
+                <asp:RegularExpressionValidator runat="server" ControlToValidate="fatherName" 
+                    ErrorMessage="Error: Father name is not valid, only alphabets and spaces are allowed." 
+                    ValidationExpression="^[a-zA-Z]+([\s][a-zA-Z]+)*" ForeColor="Red" />
                 <div class="row">
                     <div class="col-md-4">
                         <div class="form-group">
@@ -27,13 +35,13 @@
                     <div class="col-md-4">
                         <div class="form-group">
                             <label for="">Father Name: </label>
-                            <asp:TextBox ID="fatherName" class="form-control" placeholder="Enter Title..." runat="server" />
+                            <asp:TextBox ID="fatherName" class="form-control" placeholder="Enter Father Name..." runat="server" />
                         </div>
                     </div>
                     <div class="col-md-4">
                         <div class="form-group">
                             <label for="">Class</label>
-                            <asp:TextBox ID="pclass" class="form-control" placeholder="Enter Title..." runat="server" />
+                            <asp:TextBox ID="pclass" class="form-control" placeholder="Enter Class..." runat="server" />
                         </div>
                     </div>
                 </div>

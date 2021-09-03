@@ -44,7 +44,7 @@ namespace SportsManagementSysGPGC.MatchesManagement
                     matchStatus.SelectedValue = match.Status;
 
                     matchVenue.Text = match.Venue;
-                    matchDate.Text = match.Date.ToShortDateString();
+                    matchDate.Text = match.Date.ToString("dd/MM/yyyy");
                     matchTime.Text = match.Time;
                     matchTypes.SelectedValue = match.Type;
                     result.Text = match.Results;

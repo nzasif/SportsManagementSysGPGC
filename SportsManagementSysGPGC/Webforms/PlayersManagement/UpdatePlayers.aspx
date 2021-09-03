@@ -33,13 +33,13 @@
                     <div class="col-4">
                         <div class="form-group">
                             <label for="">Father Name: </label>
-                            <asp:TextBox ID="fatherName" class="form-control" placeholder="Enter Title..." runat="server" />
+                            <asp:TextBox ID="fatherName" class="form-control" placeholder="Enter Father Name..." runat="server" />
                         </div>
                     </div>
                     <div class="col-4">
                         <div class="form-group">
                             <label for="">Class</label>
-                            <asp:TextBox ID="pclass" class="form-control" placeholder="Enter Title..." runat="server" />
+                            <asp:TextBox ID="pclass" class="form-control" placeholder="Enter Class..." runat="server" />
                         </div>
                     </div>
                 </div>
@@ -80,7 +80,8 @@
                             <div class="input-group-prepend">
                                 <span class="input-group-text"><i class="far fa-calendar-alt"></i></span>
                             </div>
-                            <asp:TextBox ID="dobTextBox" class="form-control" data-inputmask-alias="datetime" data-inputmask-inputformat="dd/mm/yyyy" data-mask="" runat="server" />
+                            <asp:TextBox ID="dobTextBox" class="form-control" data-inputmask-alias="datetime" 
+                                data-inputmask-inputformat="dd/mm/yyyy" data-mask="" runat="server" />
                         </div>
                     </div>
 

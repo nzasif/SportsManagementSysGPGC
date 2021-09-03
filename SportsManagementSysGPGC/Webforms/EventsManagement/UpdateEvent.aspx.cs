@@ -28,8 +28,8 @@ namespace SportsManagementSysGPGC
 
                     eventName.Text = evnt.Name;
                     venue.Text = evnt.Venue;
-                    startdatemask.Text = evnt.StartDate.ToShortDateString();
-                    enddatemask.Text = evnt.EndDate.ToShortDateString();
+                    startdatemask.Text = evnt.StartDate.ToString("dd/MM/yyyy");
+                    enddatemask.Text = evnt.EndDate.ToString("dd/MM/yyyy");
                     result.Text = evnt.Results;
 
                     eventTypes.SelectedValue = evnt.Type;

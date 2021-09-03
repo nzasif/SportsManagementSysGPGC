@@ -52,7 +52,8 @@
                                     <div class="input-group-prepend">
                                         <span class="input-group-text"><i class="far fa-calendar-alt"></i></span>
                                     </div>
-                                    <asp:TextBox ID="startdatemask" class="form-control" data-inputmask-alias="datetime" data-inputmask-inputformat="dd/mm/yyyy" data-mask="" runat="server" />
+                                    <asp:TextBox ID="startdatemask" class="form-control" data-inputmask-alias="datetime" 
+                                        data-inputmask-inputformat="dd/mm/yyyy" data-mask="" runat="server" />
                                 </div>
 
                                 <label class="col-2 offset-2">End Date:</label>
