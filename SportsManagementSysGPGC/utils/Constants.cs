@@ -19,9 +19,7 @@ namespace SportsManagementSysGPGC.utils
             ".jpeg",
             ".JPEG"
         };
-    }
-    public static class ViewModels
-    {
+
         public static List<string> GameTypes = new List<string>
         {
             "",

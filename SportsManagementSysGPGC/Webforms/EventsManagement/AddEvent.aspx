@@ -61,7 +61,7 @@
                                     <!-- /.input group -->
                                 </div>
                             </div>
-                            <div class="card-footer">
+                            <div style="display: flex; justify-content: right">
                                 <asp:Button runat="server" Text="Submit" CssClass="btn btn-primary" OnClick="InsertEvent" />
                             </div>
 

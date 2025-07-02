@@ -27,7 +27,7 @@ namespace SportsManagementSysGPGC.Webforms.MatchesManagement
 
                 events.DataBind();
 
-                matchTypes.DataSource = ViewModels.GameTypes;
+                matchTypes.DataSource = Constants.GameTypes;
                 matchTypes.DataBind();
             }
         }

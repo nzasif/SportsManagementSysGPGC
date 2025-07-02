@@ -19,10 +19,10 @@ namespace SportsManagementSysGPGC.Webforms.PlayersManagement
                 return;
             }
 
-            teamList1.DataSource = ViewModels.GameTypes;
+            teamList1.DataSource = Constants.GameTypes;
             teamList1.DataBind();
 
-            teamList2.DataSource = ViewModels.GameTypes;
+            teamList2.DataSource = Constants.GameTypes;
             teamList2.DataBind();
 
             

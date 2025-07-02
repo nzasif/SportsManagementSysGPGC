@@ -25,10 +25,10 @@ namespace SportsManagementSysGPGC.MatchesManagement
 
                 events.DataBind();
 
-                matchTypes.DataSource = ViewModels.GameTypes;
+                matchTypes.DataSource = Constants.GameTypes;
                 matchTypes.DataBind();
 
-                matchStatus.DataSource = ViewModels.MatchStatus;
+                matchStatus.DataSource = Constants.MatchStatus;
                 matchStatus.DataBind();
 
                 try

@@ -19,10 +19,10 @@ namespace SportsManagementSysGPGC.Webforms.AssetsManagement
                 return;
             }
 
-            typesList1.DataSource = ViewModels.GameTypes;
+            typesList1.DataSource = Constants.GameTypes;
             typesList1.DataBind();
 
-            typesList2.DataSource = ViewModels.GameTypes;
+            typesList2.DataSource = Constants.GameTypes;
             typesList2.DataBind();
 
             var db = new SportsDb();

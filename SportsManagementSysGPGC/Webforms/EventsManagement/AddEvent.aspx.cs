@@ -15,7 +15,7 @@ namespace SportsManagementSysGPGC
         {
             if(!Page.IsPostBack)
             {
-                eventTypes.DataSource = ViewModels.GameTypes;
+                eventTypes.DataSource = Constants.GameTypes;
                 eventTypes.DataBind();
             }
 
