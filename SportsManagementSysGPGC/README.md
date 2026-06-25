@@ -111,7 +111,3 @@ Specify a license for the project (MIT recommended if you want permissive open-s
 ## Contact
 Maintainer: nzasif
 Repository: https://github.com/nzasif/SportsManagementSysGPGC
-
----
-
-This README was added automatically. If you want tailored setup and exact commands, I can inspect the project files and update the README with project-specific instructions and examples.
