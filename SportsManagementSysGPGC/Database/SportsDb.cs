@@ -18,10 +18,10 @@ namespace SportsManagementSysGPGC.Database
         {
             return new SportsDb();
         }
-        public virtual DbSet<AssetAssignment> AssetAssignments { get; set; }
         public virtual DbSet<Event> Events { get; set; }
         public virtual DbSet<Match> Matches { get; set; }
         public virtual DbSet<Player> Players { get; set; }
+        public virtual DbSet<AssetAssignment> AssetAssignments { get; set; }
         public virtual DbSet<SportAsset> SportAssets { get; set; }
         public virtual DbSet<Squad> Squads { get; set; }
         public virtual DbSet<SquadMember> SquadMembers { get; set; }

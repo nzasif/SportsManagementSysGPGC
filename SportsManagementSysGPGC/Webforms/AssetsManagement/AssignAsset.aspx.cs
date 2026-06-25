@@ -63,7 +63,7 @@ namespace SportsManagementSysGPGC.Webforms.AssetsManagement
 
             if (string.IsNullOrEmpty(assetId) || string.IsNullOrEmpty(playerId) || string.IsNullOrEmpty(matchId) )
             {
-                showAlert(Constants.css_error, "All fields required..");
+                showAlert(Constants.css_error, "All fields required.");
                 return;
             }
 
