@@ -237,7 +237,7 @@
         </form>
     </div>
     <footer class="main-footer">
-        <strong>Copyright &copy; 2025
+        <strong>Copyright &copy; <%= DateTime.UtcNow.Year %>
             <asp:HyperLink NavigateUrl="~/Default.aspx" runat="server">
                 Sports Management System GPGC Bannu.
             </asp:HyperLink>
